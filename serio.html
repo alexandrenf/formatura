@@ -175,7 +175,7 @@ main{position:relative;z-index:2}
 .stage-copy>.sec-idx{order:1;align-self:flex-start}.stage-copy>.h2{order:2;align-self:flex-start}.plate{order:3}.stage-side{order:4;width:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
 .stage-copy .h2{font-size:clamp(30px,8.4vw,84px)}
 .stage-copy .desc{display:none}
-.plate{position:relative;height:min(52svh,112vw);aspect-ratio:1333/2000;flex:none;margin:8px 0 4px}
+.plate{position:relative;height:min(55svh,116vw);aspect-ratio:1333/2000;flex:none;margin:8px 0 4px}
 .plate-img{position:absolute;inset:0;overflow:hidden;background:var(--ink-0)}
 .plate canvas{width:100%;height:100%;touch-action:pan-y}
 .plate-fb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
@@ -969,7 +969,7 @@ vec3 fDither(vec2 uv){
 }
 vec3 fDuo(vec2 uv){
   float m = M(uv); float b = L(uv) * m;
-  b = smoothstep(.04, .97, b);
+  b = pow(smoothstep(.04, .97, b), 1.5);
   vec3 c = mix(DEEP * .55, EMD, smoothstep(.0, .35, b));
   c = mix(c, EM * 1.15, smoothstep(.3, .6, b));
   c = mix(c, GOLD * .95, smoothstep(.55, .9, b));
