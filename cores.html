@@ -1195,7 +1195,7 @@ void main(){
     if(k < 0.) col = runF(uTo, px, t);
     float band = smoothstep(-.002, .004, k) * (1. - smoothstep(.022, .034, k));
     float smear = smoothstep(.0, .06, -k) * (1. - smoothstep(.06, .1, -k)) * .25;
-    col *= ink(uRoll, band * .9 + smear * (.5 + .5*noise(px*.05)));
+    col = mix(col, uRoll, clamp(band * .92 + smear * (.4 + .5*noise(px*.05)), 0., 1.));
   }
   // lens: real photo under the finger / cursor
   if(uLens > 1.){
@@ -1272,8 +1272,9 @@ function initStage() {
   }
   resize();
 
-  loops.add((t) => {
+  loops.add((t, dt) => {
     S.now = t;
+    if (S.lensT && S.transStart < 0) S.tStart += dt; // hold the cycle while the lens is open
     if (!S.visible && S.drawn) { S.tStart = t - Math.min(t - S.tStart, S.dwell * .5); return; }
     // auto-cycle
     const busy = S.transStart >= 0;
