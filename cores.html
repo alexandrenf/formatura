@@ -343,7 +343,7 @@ section{position:relative}
 .is-live .count{display:none}.is-live .count-done{display:block}
 .t-actions{display:flex;flex-direction:column;gap:14px}
 .t-actions .btn{width:100%}
-.stub__big{margin-top:auto;font-family:var(--f-display);font-weight:900;font-size:34px;line-height:.95;margin:0;font-variation-settings:"SOFT" 100,"WONK" 1}
+.stub__big{font-family:var(--f-display);font-weight:900;font-size:34px;line-height:.95;margin:auto 0 0;font-variation-settings:"SOFT" 100,"WONK" 1}
 .stub__meta{display:flex;justify-content:space-between;align-items:end;margin-top:14px;font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
 .barcode{height:44px;width:140px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 7px,transparent 7px 9px,var(--ink) 9px 10px,transparent 10px 13px)}
 .postage{position:absolute;z-index:4;top:58px;right:18px;width:84px;padding:7px;background:var(--paper);transform:rotate(4deg);z-index:3;
@@ -364,7 +364,7 @@ section{position:relative}
 .fim h2{font-size:clamp(66px,19vw,230px);margin:0;line-height:.86}
 .fim h2 .l{display:block}
 .fim p{font-size:18px;max-width:32ch;margin:18px auto 0;font-weight:600}
-.horizon{position:relative;height:max(300px,40svh);margin-top:max(150px,26vw);flex:none}
+.horizon{position:relative;height:max(300px,40svh);margin-top:max(200px,48vw);flex:none}
 .fim__sun{--r:min(52vw,380px);position:absolute;left:calc(50% - var(--r));top:calc(var(--r) * -1);width:calc(var(--r) * 2);height:calc(var(--r) * 2);z-index:1;pointer-events:none}
 .fim__sun svg{width:100%;height:100%;overflow:visible}
 .fim__sun .rays{transform-origin:0 0;animation:spin 50s linear infinite reverse}
@@ -715,7 +715,7 @@ section{position:relative}
           <div class="t-where">
             <span class="t-label">Local</span>
             <p class="t-venue">Centro de Eventos do Ceará</p>
-            <p class="t-addr">Av. Washington Soares, 999 · Fortaleza – CE</p>
+            <p class="t-addr">Av. Washington Soares, 999 · Fortaleza&nbsp;–&nbsp;CE</p>
           </div>
           <div class="t-go">
             <span class="t-label">Faltam</span>
@@ -772,7 +772,7 @@ section{position:relative}
   <footer class="fim__foot">
     <span><b>Alexandre Borges Filho</b> · Medicina Unifor</span>
     <span>Turma XXX · 2026.2</span>
-    <span>Impresso em Fortaleza · tinta rosa, azul e sol</span>
+    <span>Impresso em Fortaleza · rosa, azul e sol</span>
   </footer>
 </section>
 </main>
@@ -985,7 +985,8 @@ class AsciiField {
   }
   render(t) {
     this.t = t;
-    if (!this.visible || !this.ctx) return;
+    if (!this.ctx || (!this.visible && this.drawn)) return;
+    this.drawn = true;
     if (this.o.auto && t - this.lastAuto > 2.6) { // ambient swells so mobile feels alive
       this.lastAuto = t; this.ripple(Math.random() * this.c.width, Math.random() * this.c.height, .6);
     }
@@ -1273,7 +1274,7 @@ function initStage() {
 
   loops.add((t) => {
     S.now = t;
-    if (!S.visible) { S.tStart = t - Math.min(t - S.tStart, S.dwell * .5); return; }
+    if (!S.visible && S.drawn) { S.tStart = t - Math.min(t - S.tStart, S.dwell * .5); return; }
     // auto-cycle
     const busy = S.transStart >= 0;
     if (!busy && t > S.paused && t - S.tStart > S.dwell) go((S.cur + 1) % FILTERS.length, t);
@@ -1287,6 +1288,7 @@ function initStage() {
     S.lens = lerp(S.lens, S.lensT * lensR(), .16);
     if (fb) { fb.draw(S.from, S.to, prog, S.lens, S.mouse); return; }
     if (!ready) return;
+    S.drawn = true;
     const { gl, u } = ctx;
     gl.uniform1i(u('uTex'), 0); gl.uniform1i(u('uMask'), 1); gl.uniform1i(u('uAtlas'), 2);
     gl.uniform2f(u('uRes'), canvas.width, canvas.height);
