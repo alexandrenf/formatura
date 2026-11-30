@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Formatura Alexandre Borges</title>
+<meta name="description" content="Alexandre Borges Filho · Medicina Unifor · Turma XXX · 2026.2 — Baile de Formatura, 08/01/2027, 21h30, Centro de Eventos do Ceará.">
+<meta name="theme-color" content="#00190F">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one screen, logo + three stacked "plates", each a door to a version. */
+:root{
+  --ground:#00190F; --ink:#F7F7F2; --muted:rgba(247,247,242,.55); --line:rgba(247,247,242,.14);
+  --emerald:#12805F; --gold:#C9A45C;
+  --serif:"Instrument Serif","Times New Roman",serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--ground);color:var(--ink);font-family:var(--mono);overflow-x:hidden;
+  padding:max(24px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+canvas#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.55}
+main{position:relative;z-index:1;max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:28px;min-height:calc(100dvh - 48px);justify-content:center}
+header{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+header svg{width:min(42vw,170px);height:auto}
+.eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,9vw,84px);line-height:.95;margin:0;text-wrap:balance}
+h1 em{color:var(--gold)}
+.sub{font-size:12px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.doors{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:760px){.doors{grid-template-columns:repeat(3,1fr)}}
+.door{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:150px;padding:18px 18px 16px;
+  border-radius:14px;text-decoration:none;color:var(--c-ink);background:var(--c-bg);overflow:hidden;isolation:isolate;
+  transform:translateY(30px) rotate(var(--r,0deg));opacity:0;animation:rise .9s cubic-bezier(.2,.9,.2,1.2) forwards;animation-delay:var(--d);
+  transition:transform .5s cubic-bezier(.2,.9,.2,1.3)}
+@media (min-width:760px){.door{min-height:300px}}
+.door:hover,.door:focus-visible{transform:translateY(-6px) rotate(calc(var(--r,0deg) * -1)) scale(1.02)}
+.door:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.door .n{font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.door .t{font-family:var(--c-font,var(--serif));font-size:clamp(38px,8vw,56px);line-height:.9}
+.door .d{font-size:12px;line-height:1.5;opacity:.85;max-width:30ch;padding-right:40px}
+.door .go{position:absolute;right:16px;top:14px;font-size:20px;transition:transform .4s}
+.door:hover .go{transform:translateX(6px) rotate(-45deg)}
+.door::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c-fx);opacity:.9;transition:transform 1.2s}
+.door:hover::before{transform:scale(1.15) rotate(4deg)}
+.v1{--c-bg:#012D1A;--c-ink:#F7F7F2;--c-fx:radial-gradient(120% 80% at 100% 0%,rgba(201,164,92,.35),transparent 55%),repeating-linear-gradient(90deg,transparent 0 22px,rgba(247,247,242,.05) 22px 23px);--r:-1deg;--d:.25s;border:1px solid rgba(201,164,92,.35)}
+.v2{--c-bg:#C6FF00;--c-ink:#012D1A;--c-fx:none;--r:1.5deg;--d:.4s}
+.v2::after{content:"";position:absolute;width:120px;height:120px;right:-30px;bottom:-30px;border-radius:50%;z-index:-1;
+  background:conic-gradient(#FF2EA6,#FFE600,#12805F,#00E0FF,#FF2EA6);animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.v3{--c-bg:#FFF6E4;--c-ink:#0B3C8C;--c-fx:radial-gradient(circle at calc(100% - 20px) calc(100% - 10px),#FFE800 0 48px,transparent 49px),radial-gradient(circle at calc(100% - 80px) calc(100% + 6px),rgba(255,72,176,.85) 0 44px,transparent 45px);--r:-1.5deg;--d:.55s}
+.v3 .t{color:#FF48B0;mix-blend-mode:multiply;text-shadow:3px 2px 0 rgba(0,120,191,.85)}
+footer{text-align:center;font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;line-height:1.8}
+@keyframes rise{to{transform:translateY(0) rotate(var(--r,0deg));opacity:1}}
+#A,#B{transform-box:fill-box;transform-origin:center}
+#A{animation:inA 1.1s cubic-bezier(.2,.9,.2,1.1) both}
+#B,#X{animation:inB 1.1s .12s cubic-bezier(.2,.9,.2,1.1) both}
+@keyframes inA{from{transform:translateX(-40px);opacity:0}}
+@keyframes inB{from{transform:translateX(40px);opacity:0}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<main>
+  <header>
+    <svg viewBox="0 0 399 229.25" role="img" aria-label="AB">
+      <defs><clipPath id="cA"><path id="pA" d="M122.62 82.88Q123.88 80 125.31 79Q126.75 78 128.25 82.38L141.25 118.88Q142.25 121.5 142.19 124Q142.12 126.5 137.75 126.5H111.38Q106.38 126.5 106.56 123.81Q106.75 121.12 108 118.38ZM19 203.12Q19 208.38 20.5 209.31Q22 210.25 27.25 210.25H101.38Q104.25 210.25 105.38 209.5Q106.5 208.75 106.5 205.62V181.62Q106.5 178.620 105.94 177.56Q105.38 176.5 102.38 176.5H89.38Q86 176.5 85.5 175.31Q85 174.12 86.25 171.12L90.38 160.88Q91.5 158.12 93 157.94Q94.5 157.75 98.12 157.75H150.88Q154.5 157.75 155.19 158.56Q155.88 159.38 156.750 161.88L159.75 170.38Q161.12 174 160.12 175.25Q159.12 176.5 153.62 176.5H139.38Q135.88 176.5 134.94 177.38Q134 178.25 134 181.88V204.12Q134 207.88 134.69 209.06Q135.38 210.25 139.12 210.25H250.88Q254.5 210.25 255.5 209.31Q256.5 208.38 256.5 204.62V181.38Q256.5 177.75 254.81 177.12Q253.12 176.5 249.88 176.5H233.38Q228 176.5 227.19 174.44Q226.38 172.38 225 168.88L167.38 24.38Q166.12 21.38 164.81 20.19Q163.5 19 159.12 19H121.62Q117.38 19 116.19 19.56Q115 20.12 113.75 23.12L50.38 171.88Q49.5 173.88 49 175.19Q48.5 176.5 45.38 176.5H24.75Q21.25 176.5 20.12 177.94Q19 179.38 19 182.62Z"/></clipPath></defs>
+      <use id="A" href="#pA" fill="#12805F"/>
+      <path id="B" fill="#F7F7F2" d="M272.5 210.25Q297 210.25 315.25 206.69Q333.5 203.12 345.69 195.88Q357.88 188.62 363.94 177.56Q370 166.5 370 151.5Q370 135.12 362.25 127.12Q354.5 119.12 339.5 115.62Q334.5 114.5 332.12 114.44Q329.75 114.38 329.75 112.62Q329.75 110.5 332.75 110.5Q335.75 110.5 341 109.25Q359.25 104.5 369.62 94.94Q380 85.38 380 67.75Q380 52.75 371.81 42.75Q363.62 32.75 347.5 27.75Q331.38 22.75 307.5 22.75H193.75Q188.25 22.75 186.12 24.25Q184 25.75 184 31.62V47.25Q184 53.38 185.56 54.94Q187.12 56.5 193.5 56.5H202.25Q209.62 56.5 210.94 57.62Q212.25 58.75 211.12 64.25L188.62 169.75Q187.62 174.38 186.56 175.44Q185.5 176.5 179.75 176.5H157.12Q153.62 176.5 152.81 177.88Q152 179.25 152 182.5V202.75Q152 208.25 153.5 209.250Q155 210.25 160.5 210.25ZM270 176.5H255.75Q250 176.5 248.81 175.56Q247.62 174.62 248.62 170L255.88 135.75Q256.88 131.38 258.38 130.19Q259.88 129 265 129H285Q290.75 129 295.88 130.38Q301 131.75 304.25 136.06Q307.5 140.38 307.5 149Q307.5 155.5 305.38 160.56Q303.25 165.62 298.69 169.19Q294.12 172.75 287.06 174.62Q280 176.5 270 176.5ZM268.5 97.75Q264.62 97.75 264.62 96.38Q264.62 95 265.12 92.25L271.5 62.5Q272.25 58.75 272.94 57.62Q273.62 56.5 278.25 56.5H302.5Q309.25 56.5 314.62 59.38Q320 62.25 320 71.5Q320 78 317.31 82.88Q314.62 87.75 309.94 91.06Q305.25 94.38 299.5 96.06Q293.75 97.75 287.5 97.75Z"/>
+      <path id="X" clip-path="url(#cA)" fill="#C9A45C" d="M272.5 210.25Q297 210.25 315.25 206.69Q333.5 203.12 345.69 195.88Q357.88 188.62 363.94 177.56Q370 166.5 370 151.5Q370 135.12 362.25 127.12Q354.5 119.12 339.5 115.62Q334.5 114.5 332.12 114.44Q329.75 114.38 329.75 112.62Q329.75 110.5 332.75 110.5Q335.75 110.5 341 109.25Q359.25 104.5 369.62 94.94Q380 85.38 380 67.75Q380 52.75 371.81 42.75Q363.62 32.75 347.5 27.75Q331.38 22.75 307.5 22.75H193.75Q188.25 22.75 186.12 24.25Q184 25.75 184 31.62V47.25Q184 53.38 185.56 54.94Q187.12 56.5 193.5 56.5H202.25Q209.62 56.5 210.94 57.62Q212.25 58.75 211.12 64.25L188.62 169.75Q187.62 174.38 186.56 175.44Q185.5 176.5 179.75 176.5H157.12Q153.62 176.5 152.81 177.88Q152 179.25 152 182.5V202.75Q152 208.25 153.5 209.25Q155 210.25 160.5 210.25ZM270 176.5H255.75Q250 176.5 248.81 175.56Q247.62 174.62 248.62 170L255.88 135.75Q256.88 131.38 258.38 130.19Q259.88 129 265 129H285Q290.75 129 295.88 130.38Q301 131.75 304.25 136.06Q307.5 140.38 307.5 149Q307.5 155.5 305.38 160.56Q303.25 165.62 298.69 169.19Q294.12 172.75 287.06 174.62Q280 176.5 270 176.5ZM268.5 97.75Q264.62 97.75 264.62 96.38Q264.62 95 265.12 92.25L271.5 62.5Q272.25 58.75 272.94 57.62Q273.62 56.5 278.25 56.5H302.5Q309.25 56.5 314.62 59.38Q320 62.25 320 71.5Q320 78 317.31 82.88Q314.62 87.75 309.94 91.06Q305.25 94.38 299.5 96.06Q293.75 97.75 287.5 97.75Z"/>
+    </svg>
+    <div class="eyebrow">Turma XXX · Medicina Unifor · 2026.2</div>
+    <h1>Alexandre <em>Borges</em> Filho</h1>
+    <div class="sub">Escolha a versão do convite</div>
+  </header>
+
+  <nav class="doors" aria-label="Versões do site">
+    <a class="door v1" href="serio.html">
+      <span class="go" aria-hidden="true">→</span>
+      <span class="n">Versão 01 · Black-tie</span>
+      <span class="t">Sério</span>
+      <span class="d">Cinematográfico, verde-esmeralda e ouro. Elegante como o juramento.</span>
+    </a>
+    <a class="door v2" href="festa.html">
+      <span class="go" aria-hidden="true">→</span>
+      <span class="n">Versão 02 · Modo baile</span>
+      <span class="t">Festa</span>
+      <span class="d">Confete, neon, adesivos e muita energia. É formatura, né?</span>
+    </a>
+    <a class="door v3" href="cores.html">
+      <span class="go" aria-hidden="true">→</span>
+      <span class="n">Versão 03 · Verão em Fortaleza</span>
+      <span class="t">Cores</span>
+      <span class="d">Impressão risográfica: rosa, azul e amarelo sobre papel.</span>
+    </a>
+  </nav>
+
+  <footer>Baile · 08.01.2027 · 21h30<br>Centro de Eventos do Ceará</footer>
+</main>
+
+<script>
+/* Ambient ASCII field: cheap 2D canvas grid of glyphs driven by flowing noise + pointer ripple. */
+(() => {
+  const c = document.getElementById('bg'), x = c.getContext('2d');
+  const G = ' .·:-=+*#%@';
+  let W, H, cols, rows, cell, dpr, mx = -1e3, my = -1e3;
+  function size(){
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight; cell = W < 600 ? 13 : 16;
+    c.width = W * dpr; c.height = H * dpr;
+    cols = Math.ceil(W / cell); rows = Math.ceil(H / cell);
+    x.setTransform(dpr,0,0,dpr,0,0);
+    x.font = `${cell*.9}px "JetBrains Mono", monospace`; x.textBaseline = 'top';
+  }
+  addEventListener('resize', size); size();
+  addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, {passive:true});
+  function f(t){
+    x.clearRect(0,0,W,H);
+    const T = t * .00035;
+    for (let j=0;j<rows;j++) for (let i=0;i<cols;i++){
+      const px=i*cell, py=j*cell;
+      let v = Math.sin(i*.13+T*3)+Math.sin(j*.17-T*2)+Math.sin((i+j)*.07+T*1.3)+Math.sin(Math.hypot(i-cols/2,j-rows/2)*.18-T*4);
+      v = (v+4)/8;
+      const d = Math.hypot(px-mx,py-my);
+      if (d<160) v += (1-d/160)*.7*Math.sin(d*.08-t*.008);
+      v = Math.max(0,Math.min(.999,v*v*1.1));
+      const ch = G[(v*G.length)|0];
+      if (ch===' ') continue;
+      x.fillStyle = v>.8 ? 'rgba(201,164,92,.9)' : `rgba(18,128,95,${.25+v*.6})`;
+      x.fillText(ch,px,py);
+    }
+    requestAnimationFrame(f);
+  }
+  requestAnimationFrame(f);
+})();
+</script>
+</body>
+</html>
