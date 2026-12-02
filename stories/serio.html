@@ -607,8 +607,8 @@ function render(t){
   gl.uniform2f(U.uFade, f0, f1);
   gl.uniform1f(U.uCurve, lerp(.18, .55, pm));
   gl.uniform1f(U.uFrom, from); gl.uniform1f(U.uTo, to); gl.uniform1f(U.uMix, mix); gl.uniform1f(U.uDir, dir);
-  gl.uniform1f(U.uGrain, .035);
-  gl.uniform1f(U.uSeed, (Math.floor(t * 15) % 97) * 1.618);
+  gl.uniform1f(U.uGrain, .016);
+  gl.uniform1f(U.uSeed, (Math.floor(t * 10) % 97) * 1.618);
   gl.uniform1f(U.uVig, .42);
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
