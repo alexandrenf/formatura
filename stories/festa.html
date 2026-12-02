@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BORA! · Story · Formatura do Alexandre</title>
+<meta name="description" content="Story animado (Festa) — Baile de Formatura de Alexandre Borges Filho · Medicina Unifor · Turma XXX · 2026.2 · Sexta, 08.01.2027, 21h30 · Centro de Eventos do Ceará.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Rubik+Mono+One&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#012D1A; --ink2:#03140D; --green:#12805F; --green-d:#0E5A47;
+  --lime:#C8FF2E; --pink:#FF2BA6; --yellow:#FFE81A; --cyan:#2EF2FF;
+  --violet:#8A4DFF; --orange:#FF6B1A; --cream:#FFF7E3; --white:#fff;
+  --f-d:"Bricolage Grotesque","Arial Black",Impact,sans-serif;
+  --f-s:"Rubik Mono One","Arial Black",Impact,sans-serif;
+  --f-m:"Space Mono",ui-monospace,Menlo,monospace;
+}
+*,*::before,*::after{ box-sizing:border-box; }
+html,body{ margin:0; height:100%; background:#141414; overflow:hidden; }
+body{ -webkit-font-smoothing:antialiased; }
+#stage{ position:absolute; left:0; top:0; width:1080px; height:1920px; overflow:hidden; background:var(--ink2); transform-origin:0 0; font-family:var(--f-d); color:var(--cream); }
+#cam{ position:absolute; inset:0; }
+.abs{ position:absolute; }
+canvas{ display:block; }
+#bg{ position:absolute; left:0; top:0; width:1080px; height:1920px; }
+#dim{ position:absolute; inset:0; pointer-events:none;
+  background:
+    linear-gradient(to bottom, rgba(3,20,13,.55) 0, rgba(3,20,13,0) 260px),
+    linear-gradient(to bottom, rgba(3,20,13,0) 1330px, rgba(3,20,13,.78) 1380px, rgba(3,20,13,.78) 1560px, rgba(3,20,13,.35) 1640px, rgba(3,20,13,.6) 1920px),
+    radial-gradient(75% 45% at 50% 22%, rgba(3,20,13,0) 40%, rgba(3,20,13,.4) 100%); }
+#fxb,#fxf{ position:absolute; left:0; top:0; width:1080px; height:1920px; pointer-events:none; }
+
+/* ---------- portrait sticker ---------- */
+#pwrap{ position:absolute; left:220px; top:227px; width:640px; height:904px; transform-origin:50% 75%; }
+#pin{ width:100%; height:100%; transform-origin:50% 60%; }
+#pt{ width:640px; height:904px; }
+
+/* ---------- name ---------- */
+#name{ position:absolute; left:60px; top:706px; width:960px; transform-origin:50% 50%; text-align:center; }
+.nl{ display:block; width:max-content; margin:0 auto; white-space:nowrap; font-weight:800; font-stretch:75%; text-transform:uppercase; line-height:.8; letter-spacing:-.005em;
+  -webkit-text-stroke:.07em var(--ink); paint-order:stroke fill; }
+.nl1{ color:var(--cream); }
+.nl2{ margin-top:.02em; }
+.nl2 .w1{ color:var(--lime); } .nl2 .w2{ color:var(--pink); }
+.ch{ display:inline-block; }
+.ci{ display:inline-block; transform-origin:50% 100%; }
+.nl1 .ci{ text-shadow:.045em .05em 0 var(--pink), .085em .095em 0 var(--ink); }
+.nl2 .w1 .ci{ text-shadow:.045em .05em 0 var(--green), .085em .095em 0 var(--ink); }
+.nl2 .w2 .ci{ text-shadow:.045em .05em 0 var(--yellow), .085em .095em 0 var(--ink); }
+.sp{ display:inline-block; width:.22em; }
+
+/* ---------- stickers ---------- */
+.sx{ position:absolute; transform-origin:50% 50%; }
+.sb{ transform-origin:50% 60%; }
+.pill{ display:inline-block; font-family:var(--f-s); color:var(--ink); border:5px solid var(--ink); box-shadow:9px 9px 0 var(--ink); border-radius:999px; white-space:nowrap; line-height:1; }
+#sTurma .pill{ background:var(--pink); color:#fff; font-size:40px; padding:20px 30px 18px; }
+#sMed .pill{ background:var(--yellow); font-size:34px; padding:16px 26px 14px; border-radius:26px; text-align:center; line-height:1.12; }
+#s2026 .pill{ background:var(--cyan); font-size:46px; padding:20px 28px 18px; border-radius:22px; }
+#flabel .pill{ background:var(--ink); color:var(--lime); font-size:34px; padding:18px 28px 16px; box-shadow:9px 9px 0 var(--pink); border-color:var(--lime); min-width:410px; text-align:left; }
+#flabel .pill small{ display:block; font-family:var(--f-m); font-weight:700; font-size:24px; color:var(--cream); letter-spacing:.08em; margin-bottom:8px; }
+.bubble{ position:relative; background:var(--cream); color:var(--ink); border:5px solid var(--ink); border-radius:34px; box-shadow:9px 9px 0 var(--ink);
+  font-family:var(--f-s); font-size:36px; line-height:1.1; padding:22px 26px 20px; text-align:left; white-space:nowrap; }
+.bubble b{ display:block; font-weight:400; color:var(--pink); }
+.bubble svg{ position:absolute; right:-46px; top:44px; width:64px; height:52px; overflow:visible; }
+.badge{ width:236px; height:236px; position:relative; }
+.badge .rot{ position:absolute; inset:0; }
+.badge svg{ width:100%; height:100%; overflow:visible; }
+.badge text{ font-family:var(--f-s); font-size:15.5px; fill:var(--ink); }
+.badge .ctr{ position:absolute; left:50%; top:50%; width:104px; height:104px; margin:-52px 0 0 -52px; border-radius:50%; background:var(--cream); border:5px solid var(--ink); display:grid; place-items:center; }
+.badge .ctr svg{ width:74px; height:auto; }
+.burst{ width:150px; height:150px; }
+.burst svg{ width:100%; height:100%; overflow:visible; filter:drop-shadow(7px 8px 0 var(--ink)); }
+.burst text{ font-family:var(--f-s); }
+.heart{ width:120px; }
+.heart svg{ width:100%; height:auto; overflow:visible; filter:drop-shadow(6px 7px 0 var(--ink)); }
+
+/* ---------- ticket ---------- */
+#ticket{ position:absolute; left:60px; top:1046px; width:960px; transform-origin:30% 50%; }
+.tk{ position:relative; display:flex; background:var(--cream); color:var(--ink); border:5px solid var(--ink); border-radius:30px; box-shadow:14px 16px 0 var(--ink); }
+.tk-main{ position:relative; flex:1; min-width:0; padding:20px 22px 22px 26px; overflow:hidden; border-radius:26px 0 0 26px; }
+.tk-sheen{ position:absolute; inset:0; pointer-events:none; mix-blend-mode:multiply; opacity:.28; }
+.tk-top{ display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.tk-ev{ font-family:var(--f-s); font-size:34px; line-height:1; letter-spacing:-.01em; }
+.holo{ flex:none; padding:9px 14px 8px; border-radius:12px; border:4px solid var(--ink); font-family:var(--f-s); font-size:26px; line-height:1; color:var(--ink);
+  background:linear-gradient(115deg,#ff9be0,#fff59b,#c8ff2e,#9bf6ff,#c7a6ff,#ff9be0); background-size:300% 100%; }
+.cells{ display:flex; margin-top:16px; border:5px solid var(--ink); border-radius:20px; overflow:hidden; }
+.cell{ padding:8px 14px 2px; font-weight:800; font-stretch:75%; line-height:.92; letter-spacing:-.01em; text-align:center; white-space:nowrap; transform-origin:50% 60%; }
+.cell + .cell{ border-left:5px solid var(--ink); }
+.c1{ background:var(--pink); color:#fff; } .c2{ background:var(--lime); flex:1; } .c3{ background:var(--yellow); }
+.venue{ margin:16px 0 0; font-weight:800; font-stretch:75%; text-transform:uppercase; line-height:.9; letter-spacing:-.005em; white-space:nowrap; }
+.addr{ margin:8px 0 0; font-weight:600; font-stretch:87%; font-size:34px; line-height:1.1; white-space:nowrap; }
+.tk-stub{ position:relative; flex:none; width:178px; border-left:5px dashed var(--ink); display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:22px 12px 18px; }
+.tk-stub::before,.tk-stub::after{ content:""; position:absolute; left:-23px; width:40px; height:40px; border-radius:50%; background:#0b2a1d; border:5px solid var(--ink); }
+.tk-stub::before{ top:-23px; clip-path:inset(50% 0 0 0); } .tk-stub::after{ bottom:-23px; clip-path:inset(0 0 50% 0); }
+.stub-logo{ width:126px; }
+.admit{ font-family:var(--f-m); font-weight:700; font-size:22px; letter-spacing:.1em; text-align:center; line-height:1.1; }
+.admit b{ display:block; font-family:var(--f-s); font-weight:400; font-size:34px; letter-spacing:0; color:var(--pink); margin-top:4px; }
+.barcode{ display:flex; gap:3px; height:74px; align-items:stretch; }
+.barcode i{ display:block; background:var(--ink); }
+
+/* ---------- intro ---------- */
+#intro{ position:absolute; inset:0; z-index:20; }
+.ipanel{ position:absolute; left:0; right:0; height:50.2%; overflow:hidden; background:var(--ibg,#FF2BA6); }
+#iTop{ top:0; } #iBot{ bottom:0; }
+.rays{ position:absolute; left:50%; width:3200px; height:3200px; margin-left:-1600px; opacity:.2;
+  background:repeating-conic-gradient(from 0deg, var(--ink) 0 6deg, transparent 6deg 18deg); }
+#iTop .rays{ top:calc(100% - 1600px + 0px); } #iBot .rays{ top:-1600px; }
+#iStage{ position:absolute; inset:0; }
+#iKick{ position:absolute; left:0; right:0; top:500px; text-align:center; }
+#iKick .pill{ background:var(--cream); font-size:40px; padding:20px 32px 18px; transform:rotate(-4deg); }
+#iLogoW{ position:absolute; left:200px; top:680px; width:680px; }
+#iLogo{ width:680px; height:auto; overflow:visible; filter:drop-shadow(12px 12px 0 var(--ink)); }
+#iCount{ position:absolute; left:0; right:0; top:1130px; text-align:center; transform-origin:50% 50%; }
+#iCountIn{ display:inline-block; font-weight:800; font-stretch:75%; font-size:330px; line-height:.8; color:var(--ink); text-shadow:.04em .04em 0 var(--white); transform-origin:50% 70%; }
+
+#flash{ position:absolute; inset:0; z-index:30; pointer-events:none; opacity:0; background:#fff; }
+#fxf{ z-index:25; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="pA" d="M122.62 82.88Q123.88 80 125.31 79Q126.75 78 128.25 82.38L141.25 118.88Q142.25 121.5 142.19 124Q142.12 126.5 137.75 126.5H111.38Q106.38 126.5 106.56 123.81Q106.75 121.12 108 118.38ZM19 203.12Q19 208.38 20.5 209.31Q22 210.25 27.25 210.25H101.38Q104.25 210.25 105.38 209.5Q106.5 208.75 106.5 205.62V181.62Q106.5 178.62 105.94 177.56Q105.38 176.5 102.38 176.5H89.38Q86 176.5 85.5 175.31Q85 174.12 86.250 171.12L90.38 160.88Q91.5 158.12 93 157.94Q94.5 157.75 98.12 157.75H150.88Q154.5 157.75 155.19 158.56Q155.88 159.38 156.75 161.88L159.75 170.38Q161.12 174 160.12 175.25Q159.12 176.5 153.62 176.5H139.38Q135.88 176.5 134.94 177.38Q134 178.25 134 181.88V204.12Q134 207.880 134.69 209.06Q135.38 210.25 139.12 210.25H250.88Q254.5 210.25 255.5 209.31Q256.5 208.38 256.5 204.62V181.38Q256.5 177.75 254.81 177.12Q253.12 176.5 249.88 176.5H233.38Q228 176.5 227.19 174.44Q226.38 172.38 225 168.88L167.38 24.38Q166.12 21.38 164.81 20.19Q163.5 19 159.12 19H121.62Q117.38 19 116.19 19.56Q115 20.12 113.75 23.12L50.38 171.88Q49.5 173.88 49 175.19Q48.5 176.5 45.38 176.5H24.75Q21.25 176.5 20.12 177.94Q19 179.38 19 182.62Z"/>
+    <path id="pB" d="M272.5 210.25Q297 210.25 315.25 206.69Q333.5 203.12 345.69 195.88Q357.88 188.62 363.94 177.56Q370 166.5 370 151.5Q370 135.12 362.25 127.12Q354.5 119.12 339.5 115.62Q334.5 114.5 332.12 114.44Q329.75 114.38 329.75 112.62Q329.75 110.5 332.75 110.5Q335.75 110.5 341 109.25Q359.25 104.5 369.62 94.94Q380 85.38 380 67.75Q380 52.75 371.81 42.75Q363.62 32.75 347.5 27.75Q331.38 22.75 307.5 22.75H193.75Q188.25 22.75 186.12 24.25Q184 25.75 184 31.62V47.25Q184 53.38 185.56 54.94Q187.12 56.5 193.5 56.5H202.25Q209.62 56.5 210.94 57.62Q212.25 58.75 211.12 64.25L188.62 169.75Q187.62 174.38 186.56 175.44Q185.5 176.5 179.75 176.5H157.12Q153.62 176.5 152.81 177.88Q152 179.25 152 182.5V202.75Q152 208.25 153.5 209.25Q155 210.25 160.5 210.25ZM270 176.5H255.75Q250 176.5 248.81 175.56Q247.62 174.62 248.62 170L255.88 135.75Q256.88 131.38 258.38 130.19Q259.88 129 265 129H285Q290.75 129 295.88 130.38Q301 131.75 304.25 136.06Q307.5 140.38 307.5 149Q307.5 155.5 305.38 160.56Q303.25 165.62 298.69 169.19Q294.12 172.75 287.06 174.62Q280 176.5 270 176.5ZM268.5 97.75Q264.62 97.75 264.62 96.38Q264.62 95 265.12 92.25L271.5 62.5Q272.25 58.75 272.94 57.62Q273.62 56.5 278.25 56.5H302.5Q309.25 56.5 314.62 59.38Q320 62.25 320 71.5Q320 78 317.31 82.88Q314.62 87.75 309.94 91.06Q305.25 94.38 299.5 96.06Q293.75 97.75 287.5 97.75Z"/>
+    <clipPath id="clipA"><use href="#pA"/></clipPath>
+    <symbol id="logoAB" viewBox="0 0 399 229.25">
+      <use href="#pA" fill="#12805F"/><use href="#pB" fill="#0E5A47"/><use href="#pB" fill="#012D1A" clip-path="url(#clipA)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="stage">
+ <div id="cam">
+  <canvas id="bg" width="1080" height="1920"></canvas>
+  <div id="dim"></div>
+  <canvas id="fxb" width="1080" height="1920"></canvas>
+
+  <!-- portrait die-cut sticker (WebGL) -->
+  <div id="pwrap"><div id="pin"><canvas id="pt" width="640" height="904" role="img" aria-label="Alexandre Borges Filho de jaleco branco e estetoscópio"></canvas></div></div>
+
+  <!-- filter label -->
+  <div class="sx" id="flabel" style="left:60px;top:286px"><div class="sb"><span class="pill"><small>FILTRO</small><span id="flTxt">NEON ASCII</span></span></div></div>
+
+  <!-- stickers around the portrait -->
+  <div class="sx" id="sBubble" style="left:62px;top:300px"><div class="sb"><div class="bubble">TE ESPERO<b>LÁ!</b>
+    <svg viewBox="0 0 64 52"><path d="M0 4 62 22 0 44" fill="var(--cream)" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/><path d="M-4 9v30" stroke="var(--cream)" stroke-width="8"/></svg></div></div></div>
+  <div class="sx" id="sTurma" style="left:64px;top:498px"><div class="sb"><span class="pill">TURMA XXX</span></div></div>
+  <div class="sx" id="sMed" style="left:88px;top:600px"><div class="sb"><span class="pill">MEDICINA<br>UNIFOR</span></div></div>
+  <div class="sx" id="sBadge" style="left:790px;top:262px"><div class="sb"><div class="badge">
+    <div class="rot" id="badgeRot"><svg viewBox="0 0 200 200">
+      <path id="scal" d="" fill="var(--yellow)" stroke="var(--ink)" stroke-width="4.5" stroke-linejoin="round"/>
+      <defs><path id="circB" d="M100,100 m-68,0 a68,68 0 1,1 136,0 a68,68 0 1,1 -136,0"/></defs>
+      <text><textPath href="#circB" textLength="420" lengthAdjust="spacing">BAILE DE FORMATURA ✦ 2026.2 ✦</textPath></text>
+    </svg></div>
+    <div class="ctr"><svg viewBox="0 0 399 229.25"><use href="#logoAB"/></svg></div>
+  </div></div></div>
+  <div class="sx" id="s2026" style="left:772px;top:536px"><div class="sb"><span class="pill">2026.2</span></div></div>
+  <div class="sx" id="sBora" style="left:868px;top:612px"><div class="sb"><div class="burst"><svg viewBox="-62 -62 124 124"><path d="M0-58 14-34 42-46 36-17 58 0 36 17 42 46 14 34 0 58-14 34-42 46-36 17-58 0-36-17-42-46-14-34Z" fill="var(--lime)" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/><text x="0" y="8" text-anchor="middle" font-size="21" fill="var(--ink)">BORA!</text></svg></div></div></div>
+
+  <!-- giant name -->
+  <h1 id="name" aria-label="Alexandre Borges Filho" style="margin:0">
+    <span class="nl nl1" id="nl1" aria-hidden="true">Alexandre</span>
+    <span class="nl nl2" id="nl2" aria-hidden="true"><span class="w1">Borges</span><span class="sp"></span><span class="w2">Filho</span></span>
+  </h1>
+
+  <!-- VIP ticket -->
+  <div id="ticket"><div class="tk">
+    <div class="tk-main">
+      <div class="tk-top"><span class="tk-ev">BAILE DE FORMATURA</span><span class="holo" id="holo">VIP</span></div>
+      <div class="cells" id="cells"><div class="cell c1">SEXTA</div><div class="cell c2">08.01.2027</div><div class="cell c3">21H30</div></div>
+      <p class="venue" id="venue">Centro de Eventos do Ceará</p>
+      <p class="addr" id="addr">Av. Washington Soares, 999 · Fortaleza – CE</p>
+      <div class="tk-sheen" id="sheen"></div>
+    </div>
+    <div class="tk-stub">
+      <svg class="stub-logo" viewBox="0 0 399 229.25"><use href="#logoAB"/></svg>
+      <div class="admit">ADMITE<b>VOCÊ</b></div>
+      <div class="barcode" id="barcode"></div>
+    </div>
+  </div></div>
+
+  <!-- intro: 3·2·1 BORA! -->
+  <div id="intro">
+    <div class="ipanel" id="iTop"><div class="rays"></div></div>
+    <div class="ipanel" id="iBot"><div class="rays"></div></div>
+    <div id="iStage">
+      <div id="iKick"><span class="pill">CONVITE VIP</span></div>
+      <div id="iLogoW"><svg id="iLogo" viewBox="0 0 399 229.25">
+        <g class="pa"><use href="#pA" fill="#fff" stroke="#fff" stroke-width="26" stroke-linejoin="round"/></g>
+        <g class="pb"><use href="#pB" fill="#fff" stroke="#fff" stroke-width="26" stroke-linejoin="round"/></g>
+        <g class="pa"><use href="#pA" fill="#12805F"/></g>
+        <g class="pb"><use href="#pB" fill="#0E5A47"/></g>
+        <g id="iOver"><use href="#pB" fill="#012D1A" clip-path="url(#clipA)"/></g>
+      </svg></div>
+      <div id="iCount"><span id="iCountIn">3</span></div>
+    </div>
+  </div>
+
+  <canvas id="fxf" width="1080" height="1920"></canvas>
+ </div>
+ <div id="flash"></div>
+</div>
+
+<script src="../vendor/gsap.min.js"></script>
+<script>
+(() => {
+'use strict';
+const RENDER = new URLSearchParams(location.search).has('render');
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, k) => a + (b - a) * k;
+const smooth = (a, b, x) => { const k = clamp((x - a) / (b - a), 0, 1); return k * k * (3 - 2 * k); };
+const backOut = (x, s = 2.2) => { x = clamp(x, 0, 1) - 1; return 1 + (s + 1) * x * x * x + s * x * x; };
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+const DURATION = 15, STILL = 13.5;
+const BPM = 128, B = 60 / BPM;              // one beat = 0.46875 s
+const COLORS = ['#C8FF2E', '#FF2BA6', '#FFE81A', '#2EF2FF', '#12805F', '#FFFFFF', '#8A4DFF', '#FF6B1A'];
+// beat pulse: 1 on the beat, decays until the next one
+const pulse = (t, off = 0, every = 1) => { const x = (t - off) / (B * every); if (x < 0) return 0; const f = x - Math.floor(x); return Math.exp(-f * 5.5) * (1 - f * .4); };
+const hit = (t, at, k = 9) => t < at ? 0 : Math.exp(-(t - at) * k);
+
+/* ---------------- key moments (beats) ---------------- */
+const T = {
+  bora: 3 * B, open: 4 * B, name: 5 * B, portrait: 6 * B,
+  flips: [6 * B, 8 * B, 10 * B, 12 * B],           // ASCII → POP-ART → WARHOL 4× → REAL
+  turma: 13 * B, med: 14 * B, y2026: 15 * B, badge: 16 * B, bubble: 17 * B, bora2: 18 * B,
+  ticket: 16 * B, cells: [18 * B, 19 * B, 20 * B], venue: 21 * B, addr: 22 * B,
+  ekg: 13.6 * B, eq: 20 * B, drop: 22 * B, cannons: 23 * B,
+};
+const MODE_NAMES = ['NEON ASCII', 'POP-ART', 'WARHOL 4×', 'FOTO REAL'];
+
+/* ---------------- assets ---------------- */
+function loadImg(src) { return new Promise((res, rej) => { const im = new Image(); im.onload = () => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => res(im)); im.onerror = rej; im.src = src; }); }
+function loadCut() { return loadImg('../assets/portrait-cut.webp').catch(() => loadImg('../assets/portrait-cut.png')); }
+
+function buildAtlas(px) {
+  // glyphs rendered at the exact cell size they are sampled at (1:1, no minification aliasing)
+  const N = 16, C = 64;
+  const cv = document.createElement('canvas'); cv.width = N * px; cv.height = px;
+  const x = cv.getContext('2d');
+  x.fillStyle = '#000'; x.fillRect(0, 0, cv.width, cv.height); x.scale(px / C, px / C);
+  x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.font = '700 52px "Space Mono", monospace';
+  [' ', '.', ':', '-', '=', '+', '*', 'x', 'o', '#', '%', '@'].forEach((c, i) => x.fillText(c, i * C + C / 2, C / 2 + 3));
+  x.fillRect(12 * C + 25, 12, 14, 40); x.fillRect(12 * C + 12, 25, 40, 14);           // medical cross
+  x.save(); x.translate(13 * C + 32, 32); x.beginPath();                               // sparkle
+  for (let k = 0; k < 8; k++) { const r = k % 2 ? 7 : 30, a = k * Math.PI / 4 - Math.PI / 2; x.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+  x.closePath(); x.fill(); x.restore();
+  x.save(); x.translate(14 * C + 32, 34); x.beginPath(); x.moveTo(0, 20);              // heart
+  x.bezierCurveTo(-30, 0, -22, -24, 0, -10); x.bezierCurveTo(22, -24, 30, 0, 0, 20); x.fill(); x.restore();
+  x.font = '800 50px "Bricolage Grotesque", sans-serif'; x.fillText('A', 15 * C + 32, 35);
+  return cv;
+}
+
+/* ---------------- WebGL helpers ---------------- */
+const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+function glInit(canvas, alpha) {
+  const gl = canvas.getContext('webgl', { preserveDrawingBuffer: true, premultipliedAlpha: false, alpha, antialias: false });
+  return gl;
+}
+function glProgram(gl, fs) {
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+  const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  gl.useProgram(p);
+  const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(p, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const U = {}; const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+  for (let i = 0; i < n; i++) { const info = gl.getActiveUniform(p, i); U[info.name] = gl.getUniformLocation(p, info.name); }
+  return { p, U };
+}
+function glTex(gl, unit, src) {
+  const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
+  return t;
+}
+
+/* =====================================================================
+   1. RAINBOW ASCII TUNNEL (full-bleed background)
+   ===================================================================== */
+const Tunnel = (() => {
+  const cv = $('#bg');
+  const FS = `precision highp float;
+  uniform vec2 uRes, uCtr; uniform float uTime, uTravel, uTwist, uCell, uBoost; uniform sampler2D uAtlas;
+  float hash(vec2 p){ return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5453); }
+  vec3 pal(float t){ return clamp(.5+.62*cos(6.28318*(t+vec3(0.,.33,.67))),0.,1.); }
+  void main(){
+    vec2 fc = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
+    vec2 cell = floor(fc/uCell); vec2 lc = fract(fc/uCell);
+    vec2 c = (cell+.5)*uCell;
+    vec2 p = (c-uCtr)/uRes.x;
+    float r = length(p); float ang = atan(p.y,p.x)/6.28318;
+    float z = .34/(r+.03) + uTravel;
+    float tw = ang*8. + z*.35 + uTwist;
+    float v = pow(.5+.5*sin(tw*6.28318)*sin(z*4.7), 1.6);
+    float ring = smoothstep(.82,1.,.5+.5*sin(z*3.14159 - uTime*3.));
+    v = max(v*.8, ring);
+    v *= smoothstep(.015,.16,r);
+    float idx = floor(clamp(v,0.,1.)*11.+.5);
+    vec3 col = pal(z*.06 + ang + uTime*.05);
+    col = mix(col, vec3(.78,1.,.18), .25*step(.5,fract(z*.5)));
+    float sp = hash(cell + floor(uTime*4.));
+    if (sp > .995) { idx = 13.; col = vec3(1.); v = 1.; }
+    else if (sp > .992) { idx = 12.; col = vec3(1.,.17,.65); v = 1.; }
+    else if (sp > .990) { idx = 14.; col = vec3(.78,1.,.18); v = 1.; }
+    float g = texture2D(uAtlas, vec2((idx+lc.x)/16., lc.y)).r;
+    vec3 base = vec3(.012,.07,.045)*(1.15-r*.4);
+    gl_FragColor = vec4(base + col*g*(.3+.8*v)*uBoost, 1.);
+  }`;
+  let gl, prog;
+  function init(atlas) {
+    gl = glInit(cv, false); prog = glProgram(gl, FS);
+    glTex(gl, 0, atlas); gl.uniform1i(prog.U.uAtlas, 0);
+    gl.viewport(0, 0, cv.width, cv.height);
+  }
+  function draw(t) {
+    gl.useProgram(prog.p);
+    const n = Math.floor(t / B), f = t / B - n;
+    const travel = .42 * t + .16 * (n + (1 - Math.exp(-6 * f)));
+    const U = prog.U;
+    gl.uniform2f(U.uRes, cv.width, cv.height);
+    gl.uniform2f(U.uCtr, 540 + 40 * Math.sin(t * .55), 470 + 30 * Math.cos(t * .7));
+    gl.uniform1f(U.uTime, t); gl.uniform1f(U.uTravel, travel); gl.uniform1f(U.uTwist, t * .07 + .04 * Math.sin(t * 1.3));
+    gl.uniform1f(U.uCell, 22);
+    const hold = smooth(10.5, 12, t);
+    gl.uniform1f(U.uBoost, (1.3 - .25 * hold) * (1 + .22 * pulse(t)));
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  return { init, draw };
+})();
+
+/* =====================================================================
+   2. DIE-CUT PORTRAIT STICKER with party filters (WebGL)
+   ===================================================================== */
+const Sticker = (() => {
+  const cv = $('#pt'), PW = cv.width, PH = cv.height, PAD = 41;
+  const BOX = [PAD, PAD, 558, 822];                 // content box inside canvas
+  const SRC = [250, 40, 960, 1414];                 // crop of the 1333×2000 cutout (head → waist)
+  const FS = `precision highp float;
+  uniform sampler2D uCut, uMask, uAtlas;
+  uniform vec2 uRes; uniform vec4 uBox; uniform float uTime, uMix, uCur, uPrev, uSheen;
+  const vec3 INK = vec3(.004,.176,.102); const vec3 GRN = vec3(.07,.5,.37); const vec3 LIME = vec3(.78,1.,.18);
+  const vec3 PINK = vec3(1.,.17,.65); const vec3 YEL = vec3(1.,.91,.1); const vec3 CYAN = vec3(.18,.95,1.); const vec3 VIO = vec3(.54,.3,1.);
+  const vec3 CREAM = vec3(1.,.97,.89); const vec3 ORA = vec3(1.,.42,.1);
+  float luma(vec3 c){ return dot(c, vec3(.299,.587,.114)); }
+  float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
+  vec3 pal(float t){ return .5+.5*cos(6.28318*(t+vec3(0.,.33,.67))); }
+  vec4 cutAt(vec2 p){ return texture2D(uCut, p/uRes); }
+  vec3 mk(vec2 p){ return texture2D(uMask, p/uRes).rgb; }   // r: cut alpha, g: white border, b: ink line
+  vec4 layer(vec3 subj, float a, vec2 p, vec3 border, vec3 line, vec3 shadowC){
+    vec3 m = mk(p); float sh = mk(p - vec2(13.,15.)).b;
+    vec4 o = vec4(shadowC, sh);
+    o = mix(o, vec4(line,1.), m.b);
+    o = mix(o, vec4(border,1.), m.g);
+    o = mix(o, vec4(subj,1.), a);
+    return o;
+  }
+  vec4 mAscii(vec2 p){
+    float cs = 12.; vec2 cell = floor(p/cs); vec2 lc = fract(p/cs); vec2 cp = (cell+.5)*cs;
+    vec4 c = cutAt(cp); float l = luma(c.rgb);
+    float v = pow(smoothstep(.12, .92, l), 1.35) * step(.3, c.a);
+    float idx = floor(v*11.+.5);
+    float g = texture2D(uAtlas, vec2((idx+lc.x)/16., lc.y)).r;
+    vec3 col = mix(pal(cp.y/uRes.y*.9 - uTime*.35 + cp.x/uRes.x*.35)*1.25, c.rgb*1.3, .25);
+    vec3 subj = vec3(.01,.05,.03) + cutAt(p).rgb*vec3(.22,.3,.27)*step(.5,cutAt(p).a) + col*g*(.45+.9*l);
+    return layer(subj, cutAt(p).a, p, LIME, INK, PINK);
+  }
+  vec4 mPop(vec2 p){
+    vec4 c = cutAt(p); float l = luma(c.rgb);
+    float ds = 9.; mat2 R = mat2(.7071,-.7071,.7071,.7071);
+    vec2 q = R*p/ds; float d = length(fract(q)-.5);
+    float skin = smoothstep(.04,.13, c.r-c.b);
+    vec3 dotc = mix(CYAN, PINK, skin);
+    vec3 sub = mix(CREAM, dotc, step(d, sqrt(clamp(1.-l,0.,1.))*.8));
+    sub = mix(sub, vec3(.05,.04,.12), step(l,.2));
+    vec2 e = vec2(2.,0.);
+    float gx = luma(cutAt(p+e.xy).rgb)-luma(cutAt(p-e.xy).rgb);
+    float gy = luma(cutAt(p+e.yx).rgb)-luma(cutAt(p-e.yx).rgb);
+    float me = abs(mk(p+vec2(3.,0.)).r-mk(p-vec2(3.,0.)).r)+abs(mk(p+vec2(0.,3.)).r-mk(p-vec2(0.,3.)).r);
+    float edge = clamp(smoothstep(.13,.26,length(vec2(gx,gy)))*step(.5,c.a) + smoothstep(.3,.6,me), 0., 1.);
+    sub = mix(sub, vec3(.03,.03,.07), edge);
+    // border gets a yellow/pink halftone too
+    vec3 bdr = mix(YEL, PINK, step(length(fract(R*p/7.)-.5), .26));
+    return layer(sub, c.a, p, bdr, INK, CYAN);
+  }
+  vec4 mWarhol(vec2 p){
+    vec2 q = (p - uBox.xy)/uBox.zw;                       // 0..1 over content box
+    vec2 tq = floor(clamp(q,0.,.9999)*2.); vec2 l = fract(clamp(q,0.,.9999)*2.);
+    vec2 sp = uBox.xy + (vec2(.1,.0) + l*.8)*uBox.zw;      // zoomed: head + chest in each tile
+    vec4 c = cutAt(sp); float lu = luma(c.rgb);
+    float id = tq.x + tq.y*2.;
+    vec3 bg, sh, mi, hi;
+    if (id < .5) { bg=PINK; sh=INK; mi=LIME; hi=CREAM; }
+    else if (id < 1.5) { bg=YEL; sh=VIO; mi=PINK; hi=vec3(1.); }
+    else if (id < 2.5) { bg=CYAN; sh=vec3(.05,.2,.4); mi=ORA; hi=YEL; }
+    else { bg=LIME; sh=INK; mi=PINK; hi=CYAN; }
+    vec3 sub = lu < .36 ? sh : (lu < .8 ? mi : hi);
+    vec3 col = mix(bg, sub, step(.5, c.a));
+    // card geometry (rounded rect, ink frame + gutters)
+    vec2 hb = uBox.zw*.5; vec2 cc = uBox.xy + hb;
+    vec2 dq = abs(p - cc) - (hb + 8. - 26.);
+    float sd = length(max(dq,0.)) + min(max(dq.x,dq.y),0.) - 26.;
+    float card = 1. - smoothstep(-.5, .5, sd);
+    vec2 dq2 = abs(p - vec2(13.,15.) - cc) - (hb + 8. - 26.);
+    float sd2 = length(max(dq2,0.)) + min(max(dq2.x,dq2.y),0.) - 26.;
+    float shadow = 1. - smoothstep(-.5, .5, sd2);
+    float frame = smoothstep(-8.5, -7.5, sd);
+    vec2 gp = abs(p - cc);
+    float gut = 1. - step(3.5, min(gp.x, gp.y));
+    col = mix(col, INK, clamp(frame + gut, 0., 1.));
+    vec4 o = vec4(PINK, shadow);
+    return mix(o, vec4(col,1.), card);
+  }
+  vec4 mReal(vec2 p){
+    vec4 c = cutAt(p);
+    vec3 col = c.rgb;
+    col = mix(vec3(luma(col)), col, 1.12); col = (col-.5)*1.05+.5;
+    // glossy sheen sweeping across on the beat
+    float s = (p.x + p.y*.55)/uRes.x - uSheen;
+    float sheen = exp(-s*s*90.)*.38;
+    vec4 o = layer(col, c.a, p, vec3(1.), INK, PINK);
+    o.rgb += sheen * step(.5, mk(p).g);
+    return o;
+  }
+  vec4 render(float md, vec2 p){
+    if (md < .5) return mAscii(p);
+    if (md < 1.5) return mPop(p);
+    if (md < 2.5) return mWarhol(p);
+    return mReal(p);
+  }
+  void main(){
+    vec2 p = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
+    vec4 o;
+    if (uMix >= 1.) o = render(uCur, p);
+    else {
+      float k = sin(3.14159*uMix);
+      float row = floor(p.y/26.);
+      vec2 z = p; z.x += (hash(vec2(row, floor(uTime*30.)))-.5)*70.*k;
+      float blk = hash(floor(p/vec2(92.,64.))+3.1);
+      vec4 a = render(uPrev, z), b = render(uCur, z);
+      o = mix(a, b, step(blk, uMix*1.25-.12));
+      o.rgb += k*.4*pal(p.y/uRes.y*2.+uTime*3.)*o.a;
+    }
+    gl_FragColor = o;
+  }`;
+  let gl, prog;
+  function makeMasks(im) {
+    const [sx, sy, sw, sh] = SRC, [bx, by, bw, bh] = BOX;
+    const mkc = () => { const c = document.createElement('canvas'); c.width = PW; c.height = PH; return c; };
+    const cut = mkc(); const cx = cut.getContext('2d'); cx.drawImage(im, sx, sy, sw, sh, bx, by, bw, bh);
+    const dil = (R) => {
+      const c = mkc(), x = c.getContext('2d');
+      for (let k = 0; k < 36; k++) { const a = k / 36 * Math.PI * 2; x.drawImage(cut, Math.cos(a) * R, Math.sin(a) * R); }
+      for (let k = 0; k < 18; k++) { const a = k / 18 * Math.PI * 2; x.drawImage(cut, Math.cos(a) * R * .55, Math.sin(a) * R * .55); }
+      x.drawImage(cut, 0, 0);
+      return x.getImageData(0, 0, PW, PH).data;
+    };
+    const d1 = dil(15), d2 = dil(22);
+    const cd = cx.getImageData(0, 0, PW, PH);
+    const m = new ImageData(PW, PH);
+    for (let i = 0; i < m.data.length; i += 4) {
+      m.data[i] = cd.data[i + 3];
+      m.data[i + 1] = Math.min(255, d1[i + 3] * 1.6);
+      m.data[i + 2] = Math.min(255, d2[i + 3] * 1.6);
+      m.data[i + 3] = 255;
+    }
+    // un-premultiplied subject colour; fill transparent pixels with white so edges don't go dark
+    for (let i = 0; i < cd.data.length; i += 4) { if (cd.data[i + 3] < 8) { cd.data[i] = cd.data[i + 1] = cd.data[i + 2] = 245; } }
+    return { cut: cd, mask: m };
+  }
+  function init(im, atlas) {
+    gl = glInit(cv, true); prog = glProgram(gl, FS);
+    const { cut, mask } = makeMasks(im);
+    glTex(gl, 0, cut); glTex(gl, 1, mask); glTex(gl, 2, atlas);
+    gl.uniform1i(prog.U.uCut, 0); gl.uniform1i(prog.U.uMask, 1); gl.uniform1i(prog.U.uAtlas, 2);
+    gl.viewport(0, 0, PW, PH);
+  }
+  function modeAt(t) {
+    const F = T.flips; let cur = 0, prev = 0, mix = 1;
+    for (let i = 0; i < F.length; i++) if (t >= F[i]) { cur = i; prev = Math.max(0, i - 1); mix = i === 0 ? 1 : clamp((t - F[i]) / .32, 0, 1); }
+    return { cur, prev, mix };
+  }
+  function draw(t) {
+    const { cur, prev, mix } = modeAt(t), U = prog.U;
+    gl.useProgram(prog.p);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform2f(U.uRes, PW, PH); gl.uniform4f(U.uBox, ...BOX);
+    gl.uniform1f(U.uTime, t); gl.uniform1f(U.uMix, mix); gl.uniform1f(U.uCur, cur); gl.uniform1f(U.uPrev, prev);
+    // sheen sweeps every 4 beats
+    const ph = ((t / (4 * B)) % 1); gl.uniform1f(U.uSheen, lerp(-.6, 2.2, ph));
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    return { cur, mix };
+  }
+  return { init, draw, modeAt };
+})();
+
+/* =====================================================================
+   3. CONFETTI (closed-form, seeded) + EKG → EQUALIZER
+   ===================================================================== */
+const FX = (() => {
+  const cb = $('#fxb').getContext('2d'), cf = $('#fxf').getContext('2d');
+  const rnd = mulberry32(20270108);
+  const R = (a, b) => a + rnd() * (b - a);
+  const pick = arr => arr[(rnd() * arr.length) | 0];
+  const K = 2.3, G = 760;                           // linear drag, gravity (px/s²)
+  const star = new Path2D(); for (let k = 0; k < 10; k++) { const r = k % 2 ? 4.4 : 11, a = k * Math.PI / 5 - Math.PI / 2; star.lineTo(Math.cos(a) * r, Math.sin(a) * r); } star.closePath();
+  const squig = new Path2D('M-13 0c4-8 9 8 13 0s9 8 13 0');
+  const GLYPHS = ['A', 'B', '+', '♥', 'X'];
+  const bursts = [];
+  function emitter(t0, x0, y0, n, o) {
+    for (let i = 0; i < n; i++) {
+      const ang = o.angle != null ? o.angle + R(-o.spread, o.spread) : R(0, Math.PI * 2);
+      const sp = R(o.min, o.max);
+      bursts.push({ t0: t0 + R(0, o.jitter || 0), x0: x0 + R(-12, 12), y0: y0 + R(-12, 12), vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp,
+        rot: R(0, 6.28), vr: R(-9, 9), fl: R(0, 6.28), vf: R(5, 14), sway: R(10, 30), sw: R(2, 5),
+        w: R(14, 24), h: R(8, 14), shape: rnd() < .22 ? 5 : (rnd() * 5) | 0, c: pick(COLORS), ch: pick(GLYPHS), life: R(o.lmin || 2.6, o.lmax || 3.8) });
+    }
+  }
+  emitter(T.bora, 540, 860, 240, { min: 700, max: 2900 });
+  emitter(T.portrait + .05, 540, 640, 70, { min: 500, max: 1500 });
+  emitter(T.ticket + .55, 980, 1080, 46, { angle: -Math.PI * .75, spread: .7, min: 600, max: 1600 });
+  emitter(T.cannons, -20, 1960, 150, { angle: -Math.PI * .34, spread: .2, min: 2000, max: 3600, jitter: .12, lmin: 1.9, lmax: 2.6 });
+  emitter(T.cannons, 1100, 1960, 150, { angle: -Math.PI * .66, spread: .2, min: 2000, max: 3600, jitter: .12, lmin: 1.9, lmax: 2.6 });
+  // ambient falling confetti for the hold (behind content)
+  const ambient = [];
+  for (let i = 0; i < 46; i++) ambient.push({ x: R(0, 1080), y0: R(-2100, -40), v: R(150, 260), rot: R(0, 6.28), vr: R(-3, 3), fl: R(0, 6.28), vf: R(4, 9),
+    sway: R(14, 40), sw: R(1, 2.5), w: R(12, 20), h: R(7, 12), shape: (rnd() * 5) | 0, c: pick(COLORS), ch: pick(GLYPHS) });
+  // equalizer randomness
+  const EQ = []; for (let i = 0; i < 4096; i++) EQ.push(rnd());
+
+  function drawP(ctx, p, x, y, rot, flip, a) {
+    const c = Math.cos(rot), s = Math.sin(rot);
+    ctx.globalAlpha = a; ctx.fillStyle = p.c; ctx.strokeStyle = p.c;
+    ctx.setTransform(c, s, -s * flip, c * flip, x, y);
+    switch (p.shape) {
+      case 0: ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); break;
+      case 1: ctx.beginPath(); ctx.arc(0, 0, p.h * .7, 0, 6.283); ctx.fill(); break;
+      case 2: ctx.fill(star); break;
+      case 3: ctx.lineWidth = 4.5; ctx.lineCap = 'round'; ctx.stroke(squig); break;
+      case 4: ctx.beginPath(); ctx.moveTo(0, -p.w / 2); ctx.lineTo(p.w / 2, p.w / 2); ctx.lineTo(-p.w / 2, p.w / 2); ctx.fill(); break;
+      default: ctx.font = '800 38px "Bricolage Grotesque", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(p.ch, 0, 0);
+    }
+  }
+  function drawBursts(t) {
+    const ctx = cf; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, 1080, 1920);
+    for (const p of bursts) {
+      const tau = t - p.t0; if (tau < 0 || tau > p.life) continue;
+      const e = (1 - Math.exp(-K * tau)) / K;
+      const x = p.x0 + p.vx * e + Math.sin(p.fl + tau * p.sw) * p.sway * Math.min(1, tau * 1.5);
+      const y = p.y0 + p.vy * e + G / K * (tau - e);
+      if (y > 1990 || x < -60 || x > 1140) continue;
+      const a = clamp((p.life - tau) / .5, 0, 1) * clamp(tau * 20, 0, 1);
+      drawP(ctx, p, x, y, p.rot + p.vr * tau, Math.cos(p.fl + p.vf * tau), a);
+    }
+    ctx.globalAlpha = 1; ctx.setTransform(1, 0, 0, 1, 0, 0);
+  }
+  const gs = (x, m, s) => Math.exp(-((x - m) * (x - m)) / (2 * s * s));
+  const wave = f => .1 * gs(f, .18, .025) - .14 * gs(f, .36, .008) + 1 * gs(f, .39, .011) - .3 * gs(f, .42, .01) + .22 * gs(f, .62, .04);
+  function drawBack(t) {
+    const ctx = cb; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, 1080, 1920);
+    // ambient confetti
+    if (t > T.cannons) {
+      const tt = t - T.cannons;
+      for (const p of ambient) {
+        const y = p.y0 + p.v * tt; if (y < -40 || y > 1960) continue;
+        const x = p.x + Math.sin(p.fl + tt * p.sw) * p.sway;
+        drawP(ctx, p, x, y, p.rot + p.vr * tt, Math.cos(p.fl + p.vf * tt), .85);
+      }
+      ctx.globalAlpha = 1; ctx.setTransform(1, 0, 0, 1, 0, 0);
+    }
+    // EKG → equalizer
+    const on = smooth(T.ekg, T.ekg + .4, t); if (on <= 0) return;
+    const reveal = smooth(T.ekg, T.ekg + 1.1, t);
+    const bars = smooth(T.eq, T.eq + .7, t), stepK = smooth(T.eq - .4, T.eq + .3, t);
+    const drop = smooth(T.drop, T.drop + .8, t);
+    const mid = lerp(1470, 1916, drop), amp = lerp(92, 330, drop);
+    const W = 1080, step = lerp(3, 27, stepK), beatPx = 380;
+    const scroll = t / B * beatPx;
+    const pl = pulse(t), n = Math.floor(t / B), f = t / B - n;
+    const pts = [];
+    for (let x = 0; x <= W * reveal + step; x += step) {
+      const ff = ((x + scroll) / beatPx) % 1;
+      const ek = wave(ff);
+      const idx = Math.floor((x + scroll * (1 - bars)) / step) & 1023;
+      const lvA = EQ[(idx * 7 + n * 13) & 4095], lvB = EQ[(idx * 7 + (n + 1) * 13) & 4095];
+      const lv = lerp(lvA, lvB, smooth(.55, 1, f));
+      const bump = .35 + .65 * Math.pow(Math.sin(x / W * Math.PI), .6);
+      const eq = Math.min(1.1, (.18 + .82 * lv) * bump * (.62 + .45 * pl));
+      pts.push([x, lerp(ek, eq, bars)]);
+    }
+    ctx.globalAlpha = on;
+    if (bars > .01) {
+      const gap = 5;
+      for (const [x, v] of pts) {
+        const h = Math.max(4, v * amp * bars);
+        const hue = (x / W * 300 + t * 70) % 360;
+        ctx.fillStyle = `hsl(${hue},100%,${lerp(55, 60, drop)}%)`;
+        ctx.globalAlpha = on * (.3 + .7 * bars);
+        ctx.fillRect(x + gap / 2, mid - h, step - gap, h);
+        if (drop < 1) { ctx.globalAlpha = on * .35 * bars * (1 - drop); ctx.fillRect(x + gap / 2, mid + 6, step - gap, h * .45); }
+        // cap
+        ctx.globalAlpha = on * bars; ctx.fillStyle = '#FFF7E3'; ctx.fillRect(x + gap / 2, mid - h - 9, step - gap, 5);
+      }
+    }
+    const la = on * (1 - bars);
+    if (la > .01) {
+      ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.strokeStyle = '#3dff8a';
+      const line = (lw, al) => {
+        ctx.beginPath();
+        pts.forEach(([x, v], i) => { const y = mid - v * amp; if (!i) ctx.moveTo(x, y); else { if (step > 4) ctx.lineTo(x, mid - pts[i - 1][1] * amp); ctx.lineTo(x, y); } });
+        ctx.lineWidth = lw; ctx.globalAlpha = al * la; ctx.stroke();
+      };
+      line(16, .16); line(5, 1);
+      const lp = pts[pts.length - 1]; ctx.globalAlpha = la; ctx.fillStyle = '#fff';
+      ctx.beginPath(); ctx.arc(Math.min(lp[0], W * reveal), mid - lp[1] * amp, 8, 0, 6.283); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  return { drawBursts, drawBack };
+})();
+
+/* =====================================================================
+   4. DOM: split name, fit text, badge scallop, barcode
+   ===================================================================== */
+function splitChars(el) {
+  const out = [];
+  const walk = node => {
+    if (node.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      for (const c of node.textContent) {
+        if (!c.trim()) continue;
+        const o = document.createElement('span'); o.className = 'ch';
+        const i = document.createElement('span'); i.className = 'ci'; i.textContent = c;
+        o.appendChild(i); frag.appendChild(o); out.push(o);
+      }
+      node.replaceWith(frag);
+    } else [...node.childNodes].forEach(walk);
+  };
+  walk(el); return out;
+}
+function fitWidth(el, target, max) { el.style.fontSize = '100px'; const w = el.getBoundingClientRect().width; el.style.fontSize = Math.min(max, 100 * target / w) + 'px'; }
+function layoutText() {
+  fitWidth($('#nl1'), 850, 260); fitWidth($('#nl2'), 850, 220);
+  // ticket cells: share one font size so the row fills the main column
+  const cells = $('#cells'), main = $('.tk-main');
+  const avail = main.clientWidth - 26 - 22;
+  $$('.cell').forEach(c => c.style.fontSize = '100px');
+  cells.style.width = 'max-content'; cells.querySelector('.c2').style.flex = 'none';
+  const w = cells.getBoundingClientRect().width;
+  const fs = Math.min(112, 100 * (avail - 10) / (w - 10));
+  $$('.cell').forEach(c => c.style.fontSize = fs.toFixed(1) + 'px');
+  cells.style.width = ''; cells.querySelector('.c2').style.flex = '';
+  const v = $('#venue'); v.style.fontSize = '100px'; const vw = v.getBoundingClientRect().width; v.style.fontSize = Math.min(64, 100 * avail / vw) + 'px';
+}
+function scallop() {
+  let d = ''; const N = 22;
+  for (let i = 0; i <= N * 2; i++) { const a = i / (N * 2) * Math.PI * 2 - Math.PI / 2, r = i % 2 ? 90 : 98; d += (i ? 'L' : 'M') + (100 + Math.cos(a) * r).toFixed(2) + ' ' + (100 + Math.sin(a) * r).toFixed(2); }
+  $('#scal').setAttribute('d', d + 'Z');
+}
+function barcode() {
+  const r = mulberry32(8012027), el = $('#barcode'); let html = '';
+  for (let i = 0; i < 24; i++) html += `<i style="width:${(1 + (r() * 4 | 0))}px"></i>`;
+  el.innerHTML = html;
+}
+
+/* =====================================================================
+   5. TIMELINE (GSAP, paused, seeked)
+   ===================================================================== */
+let tl, nameChars = [], nameInners = [];
+function buildTimeline() {
+  const r = mulberry32(77);
+  tl = gsap.timeline({ paused: true });
+  // --- intro: logo explodes on BORA!
+  tl.to('#iLogo .pa', { x: -330, y: -260, rotation: -70, scale: 0, transformOrigin: '50% 50%', duration: .5, ease: 'power3.in' }, T.bora)
+    .to('#iLogo .pb', { x: 330, y: -220, rotation: 80, scale: 0, transformOrigin: '50% 50%', duration: .5, ease: 'power3.in' }, T.bora)
+    .to('#iOver', { opacity: 0, duration: .01 }, T.bora)
+    .to('#iKick', { y: -260, rotation: -35, scale: 0, duration: .4, ease: 'back.in(2)' }, T.bora)
+    .to('#iCount', { scale: 2.8, opacity: 0, duration: .42, ease: 'power3.in' }, T.open + .12)
+    .to('#iTop', { yPercent: -101, duration: .62, ease: 'expo.inOut' }, T.open)
+    .to('#iBot', { yPercent: 101, duration: .62, ease: 'expo.inOut' }, T.open)
+    .set('#intro', { autoAlpha: 0 }, T.open + .7);
+  // --- name: giant squash & stretch drop
+  tl.fromTo('#name', { scale: 1.32, y: -40 }, { scale: 1, y: 0, duration: 1.1, ease: 'power3.out' }, T.name - .1);
+  nameChars.forEach((ch, i) => {
+    const at = T.name + r() * .42;
+    tl.fromTo(ch, { autoAlpha: 0 }, { autoAlpha: 1, duration: .06, ease: 'none' }, at)
+      .fromTo(ch, { yPercent: -240, rotation: (r() - .5) * 80, scaleY: 2.1, scaleX: .7 },
+        { yPercent: 0, rotation: 0, scaleY: 1, scaleX: 1, duration: 1.05, ease: 'elastic.out(1,0.42)', transformOrigin: '50% 100%' }, at);
+  });
+  // --- portrait sticker pops
+  tl.fromTo('#pwrap', { scale: 0, rotation: -28, y: 260 }, { scale: 1, rotation: 0, y: 0, duration: 1.05, ease: 'elastic.out(1,0.5)' }, T.portrait);
+  tl.fromTo('#flabel', { scale: 0, rotation: -40, autoAlpha: 0 }, { scale: 1, rotation: -6, autoAlpha: 1, duration: .5, ease: 'back.out(2.6)' }, T.portrait + .15)
+    .to('#flabel', { x: -520, rotation: -30, duration: .35, ease: 'power3.in' }, T.turma - .08)
+    .set('#flabel', { autoAlpha: 0 }, T.turma + .3);
+  // --- stickers slap on, one per beat
+  const slap = (sel, at, rot) => tl.fromTo(sel, { scale: 2.6, rotation: rot + (r() - .5) * 50, autoAlpha: 0 },
+    { scale: 1, rotation: rot, autoAlpha: 1, duration: .38, ease: 'back.out(1.9)' }, at);
+  slap('#sTurma', T.turma, -7); slap('#sMed', T.med, 4); slap('#s2026', T.y2026, 8);
+  slap('#sBadge', T.badge, 0); slap('#sBubble', T.bubble, -4); slap('#sBora', T.bora2, 12);
+  // --- VIP ticket slides in, cells pop on the beat, venue wipes
+  tl.fromTo('#ticket', { x: 1200, rotation: 16 }, { x: 0, rotation: -1.6, duration: .85, ease: 'back.out(1.25)' }, T.ticket);
+  $$('.cell').forEach((c, i) => tl.fromTo(c, { scale: 0, rotation: i % 2 ? 22 : -22 }, { scale: 1, rotation: 0, duration: .45, ease: 'back.out(3)' }, T.cells[i]));
+  tl.fromTo('#venue', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: .42, ease: 'power3.out' }, T.venue)
+    .fromTo('#addr', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: .42, ease: 'power3.out' }, T.addr);
+}
+
+/* =====================================================================
+   6. per-frame (pure functions of t)
+   ===================================================================== */
+const els = {};
+function scramble(txt, k, seed) {
+  if (k >= 1) return txt;
+  const G = '#@%*+=XAB01<>/'; const n = Math.floor(k * txt.length * 1.1);
+  return txt.split('').map((c, i) => (i < n || c === ' ') ? c : G[Math.floor(Math.abs(Math.sin((i + 1) * 91.7 + seed * 13.1)) * 1e4) % G.length]).join('');
+}
+function frame(t) {
+  tl.seek(t, false);
+
+  // ---- intro (3·2·1 BORA!)
+  if (t < T.open + .8) {
+    const n = Math.floor(t / B);
+    const cols = ['#FF2BA6', '#FFE81A', '#2EF2FF', '#C8FF2E'];
+    const bg = cols[Math.min(n, 3)];
+    els.iTop.style.setProperty('--ibg', bg); els.iBot.style.setProperty('--ibg', bg);
+    els.rays.forEach(r => r.style.transform = `rotate(${(t * 26 + n * 6).toFixed(2)}deg)`);
+    const txt = n < 3 ? String(3 - n) : 'BORA!';
+    if (els.cnt.textContent !== txt) els.cnt.textContent = txt;
+    const lt = t - Math.min(n, 3) * B;
+    let s;
+    if (n === 0) s = 1 + .25 * Math.exp(-t * 7) * Math.cos(t * 22);          // frame 0 already landed, squashing
+    else if (n < 3) s = backOut(lt / .3, 3);
+    else s = .2 + .8 * (1 - Math.exp(-lt * 7) * Math.cos(lt * 16));
+    const sq = pulse(t);
+    els.cnt.style.transform = `scale(${(s * (1 + .08 * sq)).toFixed(3)},${(s * (1 - .06 * sq)).toFixed(3)}) rotate(${n >= 3 ? -5 : (n % 2 ? 4 : -4)}deg)`;
+    els.cnt.style.fontSize = n >= 3 ? '300px' : '330px';
+    const lp = n < 3 ? pulse(t) : 0;
+    els.logoW.style.transform = `translateY(${(-26 * lp * (1 - lp)).toFixed(1)}px) scale(${(1 + .07 * lp).toFixed(3)},${(1 - .09 * lp).toFixed(3)})`;
+    els.logoW.style.transformOrigin = '50% 100%';
+  }
+
+  // ---- camera shake on the big hits
+  const sh = hit(t, T.bora, 8) * 16 + hit(t, T.portrait, 10) * 9 + hit(t, T.ticket + .55, 10) * 8 + hit(t, T.cannons, 7) * 12;
+  els.cam.style.transform = sh > .2 ? `translate(${(Math.sin(t * 97) * sh).toFixed(1)}px,${(Math.cos(t * 83) * sh).toFixed(1)}px)` : '';
+  els.flash.style.opacity = (hit(t, T.bora, 10) * .55 + hit(t, T.cannons, 9) * .35 + hit(t, T.flips[1], 16) * .25 + hit(t, T.flips[2], 16) * .25 + hit(t, T.flips[3], 16) * .3).toFixed(3);
+
+  // ---- backgrounds & fx
+  if (t > T.open - .1) Tunnel.draw(t);
+  const md = Sticker.draw(t);
+  FX.drawBack(t); FX.drawBursts(t);
+
+  // ---- portrait ambient wobble + punch on filter flips
+  let punch = 0; T.flips.forEach((f, i) => { if (i) punch += hit(t, f, 9); });
+  const settle = smooth(T.portrait, 6.8, t);
+  const zoom = lerp(1.1, 1, settle);
+  els.pin.style.transform = `rotate(${(Math.sin(t * 2.1) * 2.2 + Math.sin(t * 5.3) * .6).toFixed(2)}deg) scale(${(zoom * (1 + .06 * punch + .012 * pulse(t, 0, 2))).toFixed(4)},${(zoom * (1 - .03 * punch + .012 * pulse(t, 0, 2))).toFixed(4)}) translateY(${(Math.sin(t * 2.6) * 6).toFixed(1)}px)`;
+  // filter label
+  if (t > T.portrait && t < T.turma + .4) {
+    const k = clamp((t - T.flips[md.cur]) / .3, 0, 1);
+    els.flTxt.textContent = scramble(MODE_NAMES[md.cur], md.cur === 0 ? clamp((t - T.portrait) / .4, 0, 1) : k, Math.floor(t * 30));
+  }
+
+  // ---- name: per-letter squash & stretch riding the beat
+  for (let i = 0; i < nameInners.length; i++) {
+    const p = pulse(t, T.name + 1.2 + i * .028);
+    const wv = Math.sin(t * 4.2 - i * .6) * .025;
+    nameInners[i].style.transform = `scale(${(1 - .05 * p - wv * .5).toFixed(3)},${(1 + .1 * p + wv).toFixed(3)})`;
+  }
+
+  // ---- stickers: alternate bounce on beats + gentle sway
+  els.sb.forEach((el, i) => {
+    const p = pulse(t, (i % 2) * B, 2);
+    el.style.transform = `translateY(${(-9 * p + Math.sin(t * 1.9 + i * 1.7) * 3).toFixed(1)}px) scale(${(1 + .05 * p).toFixed(3)},${(1 - .02 * p).toFixed(3)}) rotate(${(Math.sin(t * 1.6 + i * 2.3) * 2.6).toFixed(2)}deg)`;
+  });
+  els.badgeRot.style.transform = `rotate(${(t * 52).toFixed(2)}deg)`;
+
+  // ---- ticket: holo + sheen, gentle float after landing
+  const mx = (t * .35) % 1;
+  els.holo.style.backgroundPosition = `${(mx * 300).toFixed(1)}% 50%`;
+  els.sheen.style.background = `linear-gradient(115deg, transparent ${(mx * 140 - 40).toFixed(1)}%, #2EF2FF ${(mx * 140 - 25).toFixed(1)}%, #FF2BA6 ${(mx * 140 - 15).toFixed(1)}%, #FFE81A ${(mx * 140 - 5).toFixed(1)}%, transparent ${(mx * 140 + 10).toFixed(1)}%)`;
+  const tf = smooth(T.ticket + .9, T.ticket + 1.6, t);
+  els.tk.style.transform = `translateY(${(Math.sin(t * 2.2) * 5 * tf - 6 * pulse(t, 0, 2) * tf).toFixed(1)}px) rotate(${(Math.sin(t * 1.4) * .5 * tf).toFixed(2)}deg)`;
+}
+
+/* =====================================================================
+   7. BOOT
+   ===================================================================== */
+const ready = (async () => {
+  const fontLoads = ['800 100px "Bricolage Grotesque"', '600 34px "Bricolage Grotesque"', '400 40px "Rubik Mono One"', '700 40px "Space Mono"']
+    .map(f => document.fonts.load(f, 'ABCÁÊ0123456789✦·–'));
+  await Promise.all(fontLoads); await document.fonts.ready;
+  const im = await loadCut();
+  Object.assign(els, {
+    cam: $('#cam'), flash: $('#flash'), iTop: $('#iTop'), iBot: $('#iBot'), rays: $$('.rays'), cnt: $('#iCountIn'), logoW: $('#iLogoW'),
+    pin: $('#pin'), flTxt: $('#flTxt'), sb: $$('.sx:not(#flabel) .sb'), badgeRot: $('#badgeRot'), holo: $('#holo'), sheen: $('#sheen'), tk: $('#ticket .tk'),
+  });
+  nameChars = [...splitChars($('#nl1')), ...splitChars($('#nl2'))];
+  nameInners = nameChars.map(c => c.firstChild);
+  layoutText(); scallop(); barcode();
+  Tunnel.init(buildAtlas(22)); Sticker.init(im, buildAtlas(12));
+  buildTimeline();
+  frame(0);
+})();
+
+window.STORY = { width: 1080, height: 1920, duration: DURATION, still: STILL, ready, seek(t) { frame(clamp(t, 0, DURATION)); } };
+
+if (!RENDER) {
+  const stage = $('#stage');
+  const fit = () => { const s = Math.min(innerWidth / 1080, innerHeight / 1920); stage.style.transform = `translate(${(innerWidth - 1080 * s) / 2}px,${(innerHeight - 1920 * s) / 2}px) scale(${s})`; };
+  fit(); addEventListener('resize', fit);
+  ready.then(() => { const start = performance.now(); const loop = now => { frame(((now - start) / 1000) % DURATION); requestAnimationFrame(loop); }; requestAnimationFrame(loop); });
+}
+})();
+</script>
+</body>
+</html>

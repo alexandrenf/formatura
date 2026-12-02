@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cores · Story</title>
+<meta name="description" content="Story animado (1080×1920) — convite do Baile de Formatura de Alexandre Borges Filho, Medicina Unifor, Turma XXX. Impressão risográfica rosa, azul e amarelo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{
+  --paper:#FFF9EF; --paper-2:#F3E8D2;
+  --pink:#FF48B0; --blue:#0078BF; --yellow:#FFE800;
+  --teal:#00A0A8; --sea:#7FD6D6; --violet:#2A2A8E; --ink:#1B1F4B; --ink-2:#3A3F72;
+  --f-display:"Fraunces", Georgia, serif;
+  --f-body:"Bricolage Grotesque", system-ui, sans-serif;
+  --f-mono:"Space Mono", ui-monospace, Menlo, monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#d9d2c4;overflow:hidden;color:var(--ink);-webkit-font-smoothing:antialiased}
+html.render body{background:var(--paper)}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:0 0;
+  background-color:var(--paper);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .09' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .3  0 0 0 .10 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
+    radial-gradient(circle at 18% 8%, rgba(255,232,0,.10), transparent 42%),
+    radial-gradient(circle at 85% 62%, rgba(255,72,176,.06), transparent 40%);
+}
+#world{position:absolute;inset:0}
+.abs{position:absolute}
+canvas{display:block}
+svg{overflow:visible}
+.mono{font-family:var(--f-mono);font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.disp{font-family:var(--f-display);font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;font-weight:900}
+
+/* ---------- static paper specks ---------- */
+#specks{position:absolute;left:0;top:0;width:1080px;height:1920px;mix-blend-mode:multiply;pointer-events:none}
+
+/* ---------- proof furniture (top strip, crop + registration marks) ---------- */
+.bars{left:60px;top:168px;display:flex;gap:0;align-items:center}
+.bars i{display:block;width:40px;height:30px;mix-blend-mode:multiply}
+.bars-lab{left:420px;top:172px;font-size:20px;color:var(--ink-2)}
+.crop{width:44px;height:44px;border-color:var(--ink);opacity:.7}
+.crop.tl{left:22px;top:22px;border-left:2px solid;border-top:2px solid}
+.crop.tr{right:22px;top:22px;border-right:2px solid;border-top:2px solid}
+.crop.bl{left:22px;bottom:22px;border-left:2px solid;border-bottom:2px solid}
+.crop.br{right:22px;bottom:22px;border-right:2px solid;border-bottom:2px solid}
+.reg{width:64px;height:64px;margin:-32px 0 0 -32px}
+.reg svg{width:100%;height:100%}
+
+/* ---------- bottom: rising sun, ASCII ocean, waves ---------- */
+#sun{left:275px;top:1425px;width:530px;height:530px}
+#sun svg{width:100%;height:100%}
+#sun .rays{transform-box:view-box;transform-origin:0 0}
+#seawrap{left:0;top:1660px;width:1080px;height:260px}
+#sea{position:absolute;left:0;top:0;width:1080px;height:260px}
+.horizon{position:absolute;left:0;right:0;top:-3px;height:6px;background:var(--blue)}
+.waves{position:absolute;left:0;right:0;bottom:-2px;height:130px;overflow:hidden}
+.waves .w{position:absolute;left:0;bottom:0;width:2160px;height:100%;mix-blend-mode:multiply}
+.waves .w svg{width:100%;height:100%}
+
+/* ---------- portrait: yellow disc + WebGL plates ---------- */
+#disc{left:500px;top:170px;width:600px;height:600px}
+#disc svg{width:100%;height:100%}
+#portrait{position:absolute;left:440px;top:250px;width:640px;height:960px}
+#roller{left:410px;top:0;width:700px;height:54px;margin-top:-27px;opacity:0}
+#roller .cyl{position:absolute;left:0;top:6px;width:640px;height:42px;border-radius:21px;
+  background:linear-gradient(180deg,rgba(255,255,255,.55) 0,rgba(255,255,255,.1) 30%,rgba(0,0,0,0) 55%,rgba(0,0,0,.28) 100%),var(--rc,#0078BF);
+  box-shadow:0 10px 18px -8px rgba(27,31,75,.55)}
+#roller .axle{position:absolute;left:630px;top:22px;width:90px;height:10px;background:var(--ink);border-radius:5px}
+#roller .grip{position:absolute;left:700px;top:4px;width:30px;height:46px;background:var(--ink);border-radius:10px}
+#roller .tag{position:absolute;left:18px;top:-38px;font-size:22px;padding:5px 10px;background:var(--paper);box-shadow:0 0 0 2px var(--ink);border-radius:999px;color:var(--ink);white-space:nowrap}
+
+/* ---------- top-left logo slot / intro logo ---------- */
+#logo{left:120px;top:640px;width:840px;height:482.6px;transform-origin:0 0;z-index:30}
+#logo .plates{position:absolute;inset:0;isolation:isolate}
+#logo svg{position:absolute;left:0;top:0;width:100%;height:100%}
+#logo .pa,#logo .pb{mix-blend-mode:multiply}
+#logo .key{opacity:.5}
+
+/* ---------- kicker + stamps ---------- */
+#kicker{left:60px;top:382px;font-family:var(--f-display);font-style:italic;font-weight:600;font-size:48px;line-height:1;
+  font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 72;white-space:nowrap;color:var(--ink)}
+#kicker .w{display:inline-block}
+#kicker .hl{position:relative;display:inline-block}
+#kicker .hl::before{content:"";position:absolute;left:-6px;right:-6px;bottom:2px;height:.46em;background:var(--yellow);z-index:-1;transform-origin:0 50%;transform:scaleX(var(--hl,0))}
+#kicker{isolation:isolate}
+.stamp{mix-blend-mode:multiply;transform-origin:50% 50%}
+.rstamp{font-family:var(--f-mono);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:40px;line-height:1;
+  padding:12px 18px 12px 22px;border:5px solid currentColor;border-radius:10px;white-space:nowrap}
+.worn{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='2' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.6 2.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
+      mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='2' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.6 2.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E")}
+#st-med{left:60px;top:462px;color:var(--pink)}
+#st-uni{left:286px;top:538px;color:var(--blue)}
+#st-turma{left:806px;top:668px;width:214px;height:214px;color:var(--blue)}
+#st-turma svg{width:100%;height:100%}
+
+/* ---------- name (two ink plates per line) ---------- */
+#name{left:60px;top:598px;margin:0;font-size:124px;line-height:.86;letter-spacing:-.025em}
+#name .ln{position:relative;display:block;white-space:nowrap;isolation:isolate;height:.86em}
+#name .ln span.pl{position:absolute;left:0;top:0;display:block;white-space:nowrap}
+#name .nb{color:var(--blue)}
+#name .np{color:var(--pink);mix-blend-mode:multiply}
+#name .l2{font-style:italic;font-weight:800;margin-left:.5em}
+#name .ch{display:inline-block;transform-origin:50% 100%}
+
+/* ---------- ticket ---------- */
+#ticket{left:60px;top:912px;width:960px;height:404px;transform-origin:50% 0;filter:drop-shadow(12px 12px 0 rgba(0,120,191,.95))}
+.tk-main{position:absolute;left:0;top:0;width:704px;height:404px;overflow:hidden;background:var(--paper);border-radius:18px 0 0 18px;padding:22px 30px 0 32px;
+  -webkit-mask:radial-gradient(circle 18px at 100% 0,transparent 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 18px at 100% 100%,transparent 97%,#000) bottom/100% 51% no-repeat;
+          mask:radial-gradient(circle 18px at 100% 0,transparent 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 18px at 100% 100%,transparent 97%,#000) bottom/100% 51% no-repeat}
+.tk-stub{position:absolute;left:704px;top:0;width:256px;height:404px;overflow:hidden;background:var(--pink);border-radius:0 18px 18px 0;padding:24px 22px 0 26px;color:var(--ink);
+  -webkit-mask:radial-gradient(circle 18px at 0 0,transparent 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 18px at 0 100%,transparent 97%,#000) bottom/100% 51% no-repeat;
+          mask:radial-gradient(circle 18px at 0 0,transparent 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 18px at 0 100%,transparent 97%,#000) bottom/100% 51% no-repeat}
+.tk-perf{position:absolute;left:703px;top:30px;bottom:30px;border-left:4px dashed rgba(27,31,75,.45)}
+.tk-head{display:flex;justify-content:space-between;align-items:baseline}
+.tk-title{font-family:var(--f-display);font-style:italic;font-weight:900;font-size:50px;line-height:1;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 72;color:var(--ink)}
+.tk-star{width:40px;height:40px}
+.tk-date{display:flex;align-items:flex-start;gap:22px;margin-top:8px;height:162px}
+.tk-day{position:relative;isolation:isolate;font-size:202px;line-height:.8;letter-spacing:-.05em;height:162px;width:232px}
+.tk-day span{position:absolute;left:0;top:4px}
+.tk-day .db{color:var(--blue)}
+.tk-day .dp{color:var(--pink);mix-blend-mode:multiply}
+.tk-mcol{display:flex;flex-direction:column;padding-top:2px}
+.tk-dow{font-size:32px;color:var(--ink);letter-spacing:.1em}
+.tk-m{font-family:var(--f-display);font-weight:800;font-size:60px;line-height:.98;font-variation-settings:"SOFT" 100,"WONK" 0,"opsz" 96;color:var(--ink);white-space:nowrap}
+.ekg{position:relative;display:block;width:640px;height:50px;margin:0 0 2px}
+.ekg path{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.tk-venue{font-family:var(--f-display);font-weight:800;font-size:50px;line-height:1.02;font-variation-settings:"SOFT" 100,"WONK" 0,"opsz" 72;color:var(--ink);white-space:nowrap;letter-spacing:-.01em}
+.tk-addr{font-family:var(--f-body);font-weight:600;font-size:34px;line-height:1.15;font-variation-settings:"wdth" 82;color:var(--ink-2);white-space:nowrap;margin-top:6px}
+.tk-lab{font-size:24px;letter-spacing:.14em}
+.tk-time{font-size:74px;line-height:.9;letter-spacing:-.03em;margin-top:4px;white-space:nowrap}
+.tk-bar{margin:20px 0 16px;height:34px;width:200px;background:repeating-linear-gradient(90deg,var(--ink) 0 3px,transparent 3px 6px,var(--ink) 6px 10px,transparent 10px 13px,var(--ink) 13px 14px,transparent 14px 18px);opacity:.85}
+.tk-bye{font-family:var(--f-display);font-style:italic;font-weight:900;font-size:62px;line-height:.92;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 96;letter-spacing:-.02em}
+.tk-bye .w{display:inline-block;transform-origin:50% 100%}
+.tk-el{display:block}
+
+/* ---------- peeling sheets (intro) ---------- */
+.sheet{position:absolute;inset:0}
+.sheet .face{position:absolute;inset:0;overflow:hidden}
+.sheet .flapw{position:absolute;inset:0;pointer-events:none}
+.sheet .flap{position:absolute;inset:0}
+.sh-blue .face{background:var(--blue)}
+.sh-pink .face{background:var(--pink)}
+.sh-paper .face{background-color:var(--paper);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .09' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .3  0 0 0 .10 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")}
+.sh-blue .flap{background:linear-gradient(45deg,#5FA9D8,#B9DDF2 70%,#E3F1FA)}
+.sh-pink .flap{background:linear-gradient(225deg,#FF8CCB,#FFC4E4 70%,#FFE3F2)}
+.sh-paper .flap{background:linear-gradient(135deg,#E9DCC2,#F7EEDC 65%,#FFFDF7)}
+.sh-flapshadow{filter:drop-shadow(0 0 22px rgba(27,31,75,.35))}
+.big-sheet-type{position:absolute;left:0;right:0;text-align:center;line-height:.82;letter-spacing:-.04em}
+.sh-pink .big-sheet-type{color:var(--ink);font-style:italic;font-size:300px;top:560px}
+.sh-blue .big-sheet-type{color:var(--paper);font-size:210px;top:640px}
+.intro-top{left:0;right:0;top:300px;text-align:center;font-size:30px;color:var(--ink)}
+.intro-title{left:0;right:0;top:420px;text-align:center;font-size:96px;line-height:1;font-style:italic;isolation:isolate;height:110px}
+.intro-title span{position:absolute;left:0;right:0}
+.intro-title .tb{color:var(--blue)}
+.intro-title .tp{color:var(--pink);mix-blend-mode:multiply}
+.pbar{left:120px;top:1222px;width:840px;height:14px;background:rgba(27,31,75,.1);overflow:hidden}
+.pbar i{position:absolute;inset:0;transform-origin:0 50%;background:linear-gradient(90deg,var(--pink) 0 33.3%,var(--blue) 33.3% 66.6%,var(--yellow) 66.6%)}
+.pmeta{left:120px;top:1262px;width:840px;display:flex;justify-content:space-between;font-size:28px;color:var(--ink)}
+.intro-foot{left:0;right:0;top:1420px;text-align:center;font-size:26px;color:var(--ink-2)}
+
+/* ---------- global riso grain (static) ---------- */
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.16;mix-blend-mode:multiply;z-index:100;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch' seed='2'/%3E%3CfeColorMatrix values='0 0 0 0 .1  0 0 0 0 .12  0 0 0 0 .3  0 0 0 .8 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+</style>
+</head>
+<body>
+<div id="stage">
+ <div id="world">
+  <canvas id="specks" width="1080" height="1920"></canvas>
+
+  <!-- proof furniture -->
+  <div class="abs crop tl"></div><div class="abs crop tr"></div><div class="abs crop bl"></div><div class="abs crop br"></div>
+  <div class="abs bars" id="bars"><i style="background:#FF48B0"></i><i style="background:#0078BF"></i><i style="background:#FFE800"></i><i style="background:#7FD6D6"></i><i style="background:#00A0A8"></i><i style="background:#2A2A8E"></i><i style="background:#FF6C2F"></i></div>
+  <div class="abs mono bars-lab" id="barsLab">Prova 3/3 · Riso · Fortaleza</div>
+  <div class="abs reg" id="reg1" style="left:1020px;top:183px"></div>
+  <div class="abs reg" id="reg2" style="left:44px;top:1620px"></div>
+  <div class="abs reg" id="reg3" style="left:1036px;top:1620px"></div>
+
+  <!-- bottom sunrise + ASCII ocean -->
+  <div class="abs" id="sun"><div id="sunIn" style="width:100%;height:100%">
+    <svg viewBox="-100 -100 200 200"><g class="rays" id="sunRays" fill="#FFE800"></g>
+      <circle r="52" fill="#FFE800"/><g id="sunRing"><circle r="57" fill="none" stroke="#FF48B0" stroke-width="1.6" stroke-dasharray="2.2 4"/></g></svg></div></div>
+  <div class="abs" id="seawrap">
+    <canvas id="sea" width="1080" height="260"></canvas>
+    <div class="horizon"></div>
+    <div class="waves">
+      <div class="w" id="w1" style="bottom:0;opacity:.95"><svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path fill="#7FD6D6" d="M0 52 Q75 22 150 52 T300 52 T450 52 T600 52 T750 52 T900 52 T1050 52 T1200 52 V120 H0Z"/></svg></div>
+      <div class="w" id="w2" style="bottom:-20px;opacity:.9"><svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path fill="#00A0A8" d="M0 70 Q50 44 100 70 T200 70 T300 70 T400 70 T500 70 T600 70 T700 70 T800 70 T900 70 T1000 70 T1100 70 T1200 70 V120 H0Z"/></svg></div>
+      <div class="w" id="w3" style="bottom:-44px"><svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path fill="#0078BF" d="M0 84 Q100 60 200 84 T400 84 T600 84 T800 84 T1000 84 T1200 84 V120 H0Z"/></svg></div>
+    </div>
+  </div>
+
+  <!-- portrait -->
+  <div class="abs" id="disc"><div id="discIn" style="width:100%;height:100%">
+    <svg viewBox="-150 -150 300 300"><circle r="115" fill="#FFE800"/><g id="discRing"><circle r="124" fill="none" stroke="#FF48B0" stroke-width="3" stroke-dasharray="3 7"/></g></svg></div></div>
+  <canvas id="portrait" width="640" height="960"></canvas>
+  <div class="abs" id="roller"><div class="axle"></div><div class="grip"></div><div class="cyl"></div><div class="tag mono" id="rollTag">Chapa azul</div></div>
+
+  <!-- copy -->
+  <div class="abs" id="kicker"><span class="w">Você</span> <span class="w">é</span> <span class="w hl" id="hl">meu convidado</span></div>
+  <div class="abs stamp rstamp worn" id="st-med">Medicina</div>
+  <div class="abs stamp rstamp worn" id="st-uni">Unifor 2026.2</div>
+
+  <h1 class="abs disp" id="name" aria-label="Alexandre Borges Filho">
+    <span class="ln l1"><span class="pl nb">Alexandre</span><span class="pl np">Alexandre</span></span>
+    <span class="ln l2"><span class="pl nb">Borges</span><span class="pl np">Borges</span></span>
+    <span class="ln l3"><span class="pl nb">Filho</span><span class="pl np">Filho</span></span>
+  </h1>
+
+  <div class="abs" id="ticket">
+    <div class="tk-main">
+      <div class="tk-head tk-el" id="tkHead"><span class="tk-title">Baile de Formatura</span>
+        <svg class="tk-star" viewBox="0 0 40 40"><path fill="#FF48B0" d="M20 0l3.6 12.2L35.4 6.6 27.8 17.4 40 20l-12.2 3.6 7.6 10.8-11.8-5.6L20 40l-3.6-12.2-11.8 5.6 7.6-10.8L0 20l12.2-3.6L4.6 6.6l11.8 5.6z"/></svg></div>
+      <div class="tk-date">
+        <div class="tk-day disp"><span class="db" id="dB">08</span><span class="dp" id="dP">08</span></div>
+        <div class="tk-mcol">
+          <span class="tk-dow mono tk-el" id="tkDow">Sexta-feira</span>
+          <span class="tk-m tk-el" id="tkM1">de janeiro</span>
+          <span class="tk-m tk-el" id="tkM2">de 2027</span>
+        </div>
+      </div>
+      <svg class="ekg" id="ekg" viewBox="0 0 640 56"><path id="ekgB" stroke="#0078BF" stroke-width="3" opacity=".75"/><path id="ekgA" stroke="#FF48B0" stroke-width="6"/><path id="ekgP" stroke="#FF48B0" stroke-width="10"/></svg>
+      <div class="tk-venue tk-el" id="tkVenue">Centro de Eventos do Ceará</div>
+      <div class="tk-addr tk-el" id="tkAddr">Av. Washington Soares, 999 · Fortaleza – CE</div>
+    </div>
+    <div class="tk-perf"></div>
+    <div class="tk-stub">
+      <div class="tk-lab mono tk-el" id="tkLab">Sexta · às</div>
+      <div class="tk-time disp tk-el" id="tkTime">21h30</div>
+      <div class="tk-bar tk-el" id="tkBar"></div>
+      <div class="tk-bye" id="tkBye"><span class="w">Te</span><br><span class="w">espero</span><br><span class="w">lá!</span></div>
+    </div>
+  </div>
+
+  <div class="abs stamp worn" id="st-turma">
+    <svg viewBox="0 0 120 120"><defs><path id="circT" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs>
+      <g id="turmaSpin" style="transform-origin:60px 60px"><circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="3.2"/><circle cx="60" cy="60" r="34" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <text font-family="Space Mono, monospace" font-weight="700" font-size="10.4" fill="currentColor"><textPath href="#circT" textLength="279" lengthAdjust="spacing">MEDICINA ✺ UNIFOR ✺ 2026.2 ✺ TURMA ✺</textPath></text></g>
+      <text x="60" y="54" text-anchor="middle" font-family="Space Mono, monospace" font-weight="700" font-size="10" letter-spacing="1.5" fill="currentColor">TURMA</text>
+      <text x="60" y="80" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="900" font-size="27" fill="currentColor">XXX</text>
+    </svg>
+  </div>
+
+  <!-- ===== intro sheets (peel away) ===== -->
+  <div class="sheet sh-blue" id="shBlue"><div class="face"><div class="big-sheet-type disp">Formatura</div></div><div class="flapw sh-flapshadow"><div class="flap"></div></div></div>
+  <div class="sheet sh-pink" id="shPink"><div class="face"><div class="big-sheet-type disp">Baile<br>de</div></div><div class="flapw sh-flapshadow"><div class="flap"></div></div></div>
+  <div class="sheet sh-paper" id="shPaper">
+    <div class="face">
+      <div class="abs crop tl"></div><div class="abs crop tr"></div><div class="abs crop bl"></div><div class="abs crop br"></div>
+      <div class="abs mono intro-top" id="introTop">Convite ✺ Prova de impressão</div>
+      <div class="abs disp intro-title" id="introTitle"><span class="tb">Baile de Formatura</span><span class="tp">Baile de Formatura</span></div>
+      <div class="abs reg ireg" style="left:90px;top:610px"></div>
+      <div class="abs reg ireg" style="left:990px;top:610px"></div>
+      <div class="abs reg ireg" style="left:90px;top:1152px"></div>
+      <div class="abs reg ireg" style="left:990px;top:1152px"></div>
+      <div class="abs pbar"><i id="pbarI"></i></div>
+      <div class="abs mono pmeta"><span>Imprimindo convite</span><span id="pmeta">passe 1/3 · 000%</span></div>
+      <div class="abs mono intro-foot">Rosa · Azul · Amarelo</div>
+    </div>
+    <div class="flapw sh-flapshadow"><div class="flap"></div></div>
+  </div>
+
+  <!-- logo (intro centre -> top-left slot) -->
+  <div class="abs" id="logo">
+    <svg class="back" id="lgBack" viewBox="0 0 399 229.25"><g fill="#FFF9EF" stroke="#FFF9EF" stroke-width="9" stroke-linejoin="round"><use href="#pA"/><use href="#pB"/></g></svg>
+    <svg class="key" viewBox="0 0 399 229.25"><g fill="none" stroke="#1B1F4B" stroke-width="1.1" stroke-dasharray="4 4"><use href="#pA"/><use href="#pB"/></g></svg>
+    <div class="plates">
+      <svg class="pa" id="lgA" viewBox="0 0 399 229.25"><use href="#pA" fill="#FF48B0"/></svg>
+      <svg class="pb" id="lgB" viewBox="0 0 399 229.25"><use href="#pB" fill="#0078BF"/></svg>
+    </div>
+  </div>
+ </div>
+ <div class="grain"></div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="pA" d="M122.62 82.88Q123.88 80 125.31 79Q126.75 78 128.25 82.38L141.25 118.88Q142.25 121.5 142.19 124Q142.12 126.5 137.750 126.5H111.38Q106.38 126.5 106.56 123.81Q106.75 121.12 108 118.38ZM19 203.12Q19 208.38 20.5 209.31Q22 210.25 27.25 210.25H101.38Q104.25 210.25 105.38 209.5Q106.5 208.75 106.5 205.62V181.62Q106.5 178.62 105.94 177.56Q105.38 176.5 102.38 176.5H89.38Q86 176.5 85.5 175.31Q85 174.12 86.25 171.12L90.38 160.88Q91.5 158.12 93 157.94Q94.5 157.75 98.12 157.75H150.88Q154.5 157.75 155.19 158.56Q155.88 159.38 156.75 161.88L159.75 170.38Q161.12 174 160.12 175.25Q159.12 176.5 153.62 176.5H139.38Q135.88 176.5 134.94 177.38Q134 178.25 134 181.88V204.12Q134 207.88 134.69 209.06Q135.38 210.25 139.12 210.25H250.88Q254.5 210.25 255.5 209.31Q256.5 208.38 256.5 204.62V181.38Q256.5 177.75 254.81 177.12Q253.12 176.5 249.88 176.5H233.38Q228 176.5 227.19 174.44Q226.38 172.38 225 168.88L167.38 24.38Q166.12 21.38 164.81 20.19Q163.5 19 159.12 19H121.62Q117.38 19 116.19 19.56Q115 20.12 113.75 23.12L50.38 171.88Q49.5 173.88 49 175.19Q48.5 176.5 45.38 176.5H24.75Q21.25 176.5 20.12 177.94Q19 179.38 19 182.62Z"/>
+    <path id="pB" d="M272.5 210.25Q297 210.25 315.25 206.69Q333.5 203.12 345.69 195.88Q357.88 188.62 363.94 177.56Q370 166.5 370 151.5Q370 135.12 362.25 127.12Q354.5 119.12 339.5 115.62Q334.5 114.5 332.12 114.44Q329.75 114.38 329.75 112.62Q329.75 110.5 332.75 110.5Q335.75 110.5 341 109.25Q359.25 104.5 369.62 94.94Q380 85.38 380 67.75Q380 52.75 371.81 42.75Q363.62 32.75 347.5 27.75Q331.38 22.75 307.5 22.75H193.75Q188.25 22.75 186.12 24.25Q184 25.75 184 31.62V47.25Q184 53.38 185.56 54.94Q187.12 56.5 193.5 56.5H202.25Q209.62 56.5 210.94 57.62Q212.25 58.75 211.12 64.25L188.62 169.75Q187.62 174.38 186.56 175.44Q185.5 176.5 179.75 176.5H157.12Q153.62 176.5 152.81 177.88Q152 179.25 152 182.5V202.75Q152 208.25 153.5 209.25Q155 210.25 160.5 210.25ZM270 176.5H255.75Q250 176.5 248.81 175.56Q247.62 174.62 248.62 170L255.88 135.75Q256.88 131.38 258.38 130.19Q259.88 129 265 129H285Q290.75 129 295.88 130.38Q301 131.75 304.25 136.06Q307.5 140.38 307.5 149Q307.5 155.5 305.38 160.56Q303.25 165.62 298.69 169.19Q294.12 172.75 287.06 174.62Q280 176.5 270 176.5ZM268.5 97.75Q264.62 97.75 264.62 96.38Q264.62 95 265.12 92.25L271.5 62.5Q272.25 58.75 272.94 57.62Q273.62 56.5 278.25 56.5H302.5Q309.25 56.5 314.62 59.38Q320 62.25 320 71.5Q320 78 317.31 82.88Q314.62 87.75 309.94 91.06Q305.25 94.38 299.5 96.06Q293.75 97.75 287.5 97.75Z"/>
+  </defs>
+</svg>
+
+<script src="../vendor/gsap.min.js"></script>
+<script>
+(() => {
+'use strict';
+const RENDER = /[?&]render\b/.test(location.search);
+if (RENDER) document.documentElement.classList.add('render');
+const $ = (s, c = document) => c.querySelector(s);
+const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+const W = 1080, H = 1920, DURATION = 15, STILL = 13.5;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const INK = { paper:[1,0.976,0.937], pink:[1,0.282,0.69], blue:[0,0.47,0.749], yellow:[1,0.91,0], teal:[0,0.627,0.659], sea:[0.5,0.84,0.84], ink:[0.106,0.122,0.294] };
+function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+/* ---------------- static furniture ---------------- */
+const regSVG = (c = '#1B1F4B') => `<svg viewBox="-32 -32 64 64"><g fill="none" stroke="${c}" stroke-width="2.2"><circle r="15"/><circle r="6" fill="${c}"/><path d="M-30 0H30M0-30V30"/></g></svg>`;
+$$('.reg').forEach(r => r.innerHTML = regSVG());
+
+// paper specks: seeded, drawn once
+(() => {
+  const c = $('#specks'), x = c.getContext('2d'), R = mulberry32(20270108);
+  const cols = ['rgba(27,31,75,', 'rgba(255,72,176,', 'rgba(0,120,191,'];
+  for (let i = 0; i < 1500; i++) {
+    const px = R() * W, py = R() * H, r = .5 + R() * R() * 2.2, k = R() < .7 ? 0 : (R() < .5 ? 1 : 2);
+    x.fillStyle = cols[k] + (0.10 + R() * .28).toFixed(2) + ')';
+    x.beginPath(); x.ellipse(px, py, r, r * (.6 + R() * .6), R() * 3.14, 0, 6.283); x.fill();
+  }
+  for (let i = 0; i < 90; i++) { // paper fibres
+    const px = R() * W, py = R() * H, l = 6 + R() * 18, a = R() * 6.283;
+    x.strokeStyle = 'rgba(120,96,60,' + (0.08 + R() * .1).toFixed(2) + ')'; x.lineWidth = .7;
+    x.beginPath(); x.moveTo(px, py); x.quadraticCurveTo(px + Math.cos(a) * l * .5 + 3, py + Math.sin(a) * l * .5, px + Math.cos(a) * l, py + Math.sin(a) * l); x.stroke();
+  }
+})();
+
+// sun rays
+(() => {
+  const n = 24, r1 = 62, r2 = 92, w = .085; let s = '';
+  for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, b = w / 2, p = (rr, aa) => `${(Math.cos(aa) * rr).toFixed(2)} ${(Math.sin(aa) * rr).toFixed(2)}`;
+    const rr2 = i % 2 ? r2 * .86 : r2; s += `M${p(r1, a - b)}L${p(rr2, a)}L${p(r1, a + b)}Z`; }
+  $('#sunRays').innerHTML = `<path d="${s}"/>`;
+})();
+
+// EKG path
+const EKG_LEN = (() => {
+  const mid = 30; let d = `M0 ${mid}`, x = 0; const step = 214;
+  while (x < 640) {
+    d += ` L${x + 60} ${mid} L${x + 72} ${mid - 7} L${x + 84} ${mid} L${x + 96} ${mid} L${x + 104} ${mid + 9} L${x + 115} ${mid - 27} L${x + 126} ${mid + 20} L${x + 136} ${mid} L${x + 156} ${mid} L${x + 172} ${mid - 10} L${x + 190} ${mid} L${x + step} ${mid}`;
+    x += step;
+  }
+  ['#ekgA', '#ekgB', '#ekgP'].forEach(s => $(s).setAttribute('d', d));
+  $('#ekgB').setAttribute('transform', 'translate(4 3)');
+  return $('#ekgA').getTotalLength();
+})();
+
+// split name (blue plate) into chars for the landing wiggle
+$$('#name .nb').forEach(el => { el.innerHTML = [...el.textContent].map(c => `<span class="ch">${c}</span>`).join(''); });
+
+/* ---------------- WebGL helpers ---------------- */
+const GLYPHS = ' .,:;-~=+*o%x#&@';
+function makeAtlas(chars, size = 64) {
+  const c = document.createElement('canvas'); c.width = size * chars.length; c.height = size;
+  const x = c.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, c.width, c.height);
+  x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.font = `700 ${Math.round(size * .8)}px "Space Mono", monospace`;
+  [...chars].forEach((ch, i) => x.fillText(ch, i * size + size / 2, size * .54));
+  return c;
+}
+const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+function createGL(canvas, fs, alpha) {
+  const gl = canvas.getContext('webgl', { preserveDrawingBuffer: true, premultipliedAlpha: false, antialias: false, alpha: !!alpha });
+  if (!gl) throw new Error('no webgl');
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr));
+  gl.useProgram(pr);
+  const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const cache = {}; const u = n => (n in cache) ? cache[n] : (cache[n] = gl.getUniformLocation(pr, n));
+  gl.viewport(0, 0, canvas.width, canvas.height);
+  return { gl, u };
+}
+function texFrom(gl, unit, src, flip) {
+  const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, !!flip);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  return t;
+}
+const COMMON = `
+precision highp float;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);
+  return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),u.x),u.y);}
+vec3 ink(vec3 c, float a){ return mix(vec3(1.), c, clamp(a,0.,1.)); }
+`;
+
+/* ---------- ASCII ocean ---------- */
+const FS_SEA = COMMON + `
+uniform sampler2D uAtlas; uniform vec2 uRes; uniform float uT, uCell, uN;
+uniform vec3 uPaper, uInkA, uInkB;
+float field(vec2 c, float t, float ph){
+  float n = noise(c*.11 + vec2(t*.18, -t*.06) + ph*3.);
+  float crest = sin(c.x*.12 + t*1.3 + sin(c.x*.05 - t*.4)*2. + c.y*.55 + ph);
+  return (crest*.5+.5)*.55 + n*.45 - .2 + (1. - c.y/(uRes.y/uCell))*.38;
+}
+float layer(vec2 px, vec2 off, float ph, float t){
+  vec2 q = px + off; vec2 cid = floor(q / uCell); vec2 local = fract(q / uCell);
+  float v = clamp(field(cid, t, ph)*.9, 0., .999);
+  float gi = floor(v * uN);
+  return texture2D(uAtlas, vec2((gi + local.x) / uN, 1. - local.y)).r;
+}
+void main(){
+  vec2 px = gl_FragCoord.xy; float t = uT;
+  float a = layer(px, vec2(0.), 0., t);
+  float b = layer(px, vec2(uCell*.31 + sin(t*.5)*1.5, uCell*.19), 1.7, t*1.08 + 2.);
+  vec3 col = uPaper * ink(uInkA, a*.62) * ink(uInkB, b*.45);
+  gl_FragColor = vec4(col, 1.);
+}`;
+
+/* ---------- riso portrait (plates + filters) ---------- */
+const FS_PORTRAIT = COMMON + `
+uniform sampler2D uTex, uMask, uAtlas;
+uniform vec2 uRes; uniform float uT, uFrom, uTo, uProg, uN, uBlueY, uPinkY;
+uniform vec2 uOffB, uOffP;
+uniform vec3 uPaper, uPink, uBlue, uYellow, uRoll;
+vec3 photo(vec2 uv){ if(uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.) return vec3(1.); return texture2D(uTex, uv).rgb; }
+float mask(vec2 uv){ if(uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.) return 0.; return texture2D(uMask, uv).a; }
+vec3 sep(vec3 c){ return vec3(smoothstep(.10,.78,1.-c.g), smoothstep(.07,.80,1.-c.r), smoothstep(.12,.85,1.-c.b)*.9); }
+float lum(vec3 c){ return dot(c, vec3(.299,.587,.114)); }
+float bayer2(vec2 a){ a = floor(a); return fract(dot(a, vec2(.5, a.y * .75))); }
+float bayer4(vec2 a){ return bayer2(.5*a)*.25 + bayer2(a); }
+float bayer8(vec2 a){ return bayer4(.5*a)*.25 + bayer2(a); }
+mat2 rot(float a){ float s=sin(a), c=cos(a); return mat2(c,-s,s,c); }
+float topf(vec2 px){ return 1. - px.y / uRes.y; }
+float edge(vec2 px){
+  vec2 uv = px/uRes; vec2 dx = vec2(2.5,0.)/uRes, dy = vec2(0.,2.5)/uRes;
+  return clamp((abs(mask(uv+dx)-mask(uv-dx)) + abs(mask(uv+dy)-mask(uv-dy)))*1.15, 0., 1.);
+}
+float screenDot(vec2 px, float ang, float cell, int ch){
+  vec2 q = rot(ang) * px; vec2 id = floor(q / cell); vec2 cc = (id + .5) * cell;
+  vec2 uv = (rot(-ang) * cc) / uRes;
+  vec3 s = sep(photo(uv)); float m = mask(uv);
+  float v = ch==0 ? s.x : (ch==1 ? s.y : s.z);
+  v = max(v, m * (ch==1 ? .07 : 0.)) * m;
+  float r = sqrt(v) * cell * .68; float d = length(q - cc);
+  return 1. - smoothstep(r - .8, r + .8, d);
+}
+float glyph(float v, vec2 local){
+  float gi = floor(clamp(v,0.,.999) * uN);
+  return texture2D(uAtlas, vec2((gi + local.x) / uN, 1. - local.y)).r;
+}
+/* 0: riso plates (blue grain plate + pink halftone plate) */
+vec4 fPlates(vec2 px){
+  float yt = topf(px);
+  float rb = 1. - smoothstep(uBlueY - .003, uBlueY + .003, yt);
+  float rp = 1. - smoothstep(uPinkY - .003, uPinkY + .003, yt);
+  vec2 pb = px - uOffB;
+  vec2 uvb = pb / uRes; vec3 c = photo(uvb); float mb = mask(uvb); float L = lum(c);
+  float b = (max(smoothstep(.1,.85,1.-c.r), smoothstep(.3,.92,1.-L)*.95) + .05) * (.8 + .32*hash(floor(px))) * mb * rb;
+  float e = edge(pb) * rb;
+  float p = screenDot(px - uOffP, .785, 6.5, 0) * rp;
+  float m = mask(px / uRes) * rb;
+  vec3 col = uPaper * ink(uBlue, max(b*.95, e*.85)) * ink(uPink, p*.95);
+  return vec4(col, clamp(max(max(m, e*.85), max(b, p)), 0., 1.));
+}
+/* 1: duotone */
+vec4 fDuo(vec2 px){
+  vec2 off = vec2(sin(uT*.8), cos(uT*.6))*3. + vec2(3.,-2.);
+  vec2 uvP = (px + off)/uRes, uvB = (px - off*.6)/uRes;
+  float p = sep(photo(uvP)).x * mask(uvP) * (.86 + .28*hash(floor(px/1.5)));
+  float b = (sep(photo(uvB)).y + .05) * mask(uvB) * (.9 + .2*hash(px*.7));
+  float e = edge(px); float m = mask(px/uRes);
+  vec3 col = uPaper * ink(uPink, p*1.1) * ink(uBlue, max(b, e*.85));
+  return vec4(col, max(m, e*.85));
+}
+/* 2: three-ink halftone */
+vec4 fHalf(vec2 px){
+  float cell = 8.;
+  float dp = screenDot(px, .26, cell, 0);
+  float db = screenDot(px + vec2(2.,-1.), 1.31, cell, 1);
+  float dy = screenDot(px, 0., cell, 2) * (1. - db);
+  float m = mask(px/uRes); float e = edge(px);
+  vec3 col = uPaper * ink(uPink, dp*.95) * ink(uBlue, max(db*.95, e*.7)) * ink(uYellow, dy*.9);
+  return vec4(col, max(m, max(e*.7, max(dp, db))));
+}
+/* 3: ASCII in two inks */
+vec4 fAscii(vec2 px){
+  float cell = 10.;
+  vec2 id = floor(px / cell); vec2 local = fract(px / cell);
+  vec2 uv = (id + .5) * cell / uRes;
+  vec3 c = photo(uv); float mc = mask(uv);
+  float d = smoothstep(.0, .62, 1. - lum(c));
+  float gb = glyph(max(d, .12) * step(.5, mc), local);
+  vec2 px2 = px + vec2(3. + sin(uT*1.3)*1.6, -2.);
+  vec2 id2 = floor(px2 / cell); vec2 l2 = fract(px2 / cell);
+  vec2 uv2 = (id2 + .5) * cell / uRes;
+  float gp = glyph(sep(photo(uv2)).x * 1.3 * mask(uv2), l2);
+  float m = mask(px/uRes);
+  vec3 col = uPaper * ink(uBlue, gb) * ink(uPink, gp*.92);
+  return vec4(col, max(m, max(gb, gp)));
+}
+/* 4: 1-bit blue dither */
+vec4 fDither(vec2 px){
+  float ps = 2.; vec2 q = floor(px / ps);
+  vec2 uv = (q + .5) * ps / uRes;
+  float mc = mask(uv);
+  float d = smoothstep(.02, .78, 1. - lum(photo(uv)));
+  d = max(d, .1) * step(.5, mc);
+  float on = step(bayer8(q), d);
+  float m = mask(px/uRes); float e = edge(px);
+  vec3 col = mix(uPaper, uPaper * uBlue, max(on, e*.9));
+  return vec4(col, max(m, e*.9));
+}
+vec4 runF(float f, vec2 px){
+  if(f < .5) return fPlates(px);
+  if(f < 1.5) return fDuo(px);
+  if(f < 2.5) return fHalf(px);
+  if(f < 3.5) return fAscii(px);
+  return fDither(px);
+}
+void main(){
+  vec2 px = gl_FragCoord.xy;
+  vec4 col = runF(uFrom, px);
+  if(uProg > 0.){
+    float yt = topf(px);
+    float edgeY = uProg * 1.12 - .06;
+    float wob = sin(px.x / uRes.x * 9. + uT * 5.) * .008 + (noise(vec2(px.x * .03, uT * 2.)) - .5) * .02;
+    float k = yt - (edgeY + wob);
+    if(k < 0.) col = runF(uTo, px);
+    float m = max(mask(px/uRes), col.a);
+    float band = smoothstep(-.002, .004, k) * (1. - smoothstep(.018, .028, k));
+    float smear = smoothstep(0., .05, -k) * (1. - smoothstep(.05, .09, -k)) * (.25 + .35*noise(px*.06));
+    float a = clamp(band*.92 + smear, 0., 1.) * m;
+    col.rgb = mix(col.rgb, col.rgb * uRoll, a);
+  }
+  gl_FragColor = col;
+}`;
+
+/* ---------------- state driven by the GSAP timeline ---------------- */
+const S = {
+  pPaper: 0, pPink: 0, pBlue: 0,          // sheet peel progress 0..1
+  blueY: 0, pinkY: 0,                      // plate passes (fraction of height printed)
+  offBx: 18, offBy: -10, offPx: -26, offPy: 14,
+  fFrom: 0, fTo: 0, fProg: 0,              // filter wipe
+  roll: 0, rollY: 0, rollC: 'blue', rollTag: '',
+  pct: 0, ekg: 0, hl: 0, shake: 0
+};
+
+/* ---------------- peel geometry ---------------- */
+const RECT = [[0, 0], [W, 0], [W, H], [0, H]];
+function clipHalf(poly, C, u, s, keepGreater) {
+  const out = [], sg = keepGreater ? 1 : -1;
+  const f = p => ((p[0] - C[0]) * u[0] + (p[1] - C[1]) * u[1] - s) * sg;
+  for (let i = 0; i < poly.length; i++) {
+    const a = poly[i], b = poly[(i + 1) % poly.length], fa = f(a), fb = f(b);
+    if (fa >= 0) out.push(a);
+    if ((fa >= 0) !== (fb >= 0)) { const k = fa / (fa - fb); out.push([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]); }
+  }
+  return out;
+}
+const poly = pts => pts.length < 3 ? 'polygon(0 0,0 0,0 0)' : 'polygon(' + pts.map(p => `${p[0].toFixed(1)}px ${p[1].toFixed(1)}px`).join(',') + ')';
+function mkSheet(id, C, dir) {
+  const el = $(id), l = Math.hypot(dir[0], dir[1]), u = [dir[0] / l, dir[1] / l];
+  const dmax = Math.max(...RECT.map(p => (p[0] - C[0]) * u[0] + (p[1] - C[1]) * u[1]));
+  return { el, face: $('.face', el), flap: $('.flap', el), C, u, dmax };
+}
+const SHEETS = { paper: mkSheet('#shPaper', [W, H], [-1, -1.25]), pink: mkSheet('#shPink', [W, 0], [-1, 1.1]), blue: mkSheet('#shBlue', [0, H], [1, -1.3]) };
+function peel(sh, prog) {
+  if (prog <= 0) { sh.el.style.display = ''; sh.face.style.clipPath = 'none'; sh.flap.style.clipPath = 'polygon(0 0,0 0,0 0)'; return; }
+  if (prog >= 1) { sh.el.style.display = 'none'; return; }
+  sh.el.style.display = '';
+  const s = prog * (sh.dmax + 80);
+  const rem = clipHalf(RECT, sh.C, sh.u, s, true), gone = clipHalf(RECT, sh.C, sh.u, s, false);
+  const flap = gone.map(p => { const d = (p[0] - sh.C[0]) * sh.u[0] + (p[1] - sh.C[1]) * sh.u[1]; const k = (s - d) * 1.72; return [p[0] + sh.u[0] * k, p[1] + sh.u[1] * k]; });
+  sh.face.style.clipPath = poly(rem); sh.flap.style.clipPath = poly(flap);
+}
+
+/* ---------------- timeline ---------------- */
+const G = gsap;
+const tl = G.timeline({ paused: true, defaults: { ease: 'power2.out' } });
+
+// --- 0. HOOK: misregistered plates snap into the AB monogram
+tl.fromTo('#lgA', { x: -250, y: -200, rotation: -11 }, { x: 0, y: 0, rotation: 0, duration: .9, ease: 'back.out(2.4)' }, 0)
+  .fromTo('#lgB', { x: 240, y: 230, rotation: 9 }, { x: 0, y: 0, rotation: 0, duration: 1.05, ease: 'back.out(2.2)' }, 0)
+  .fromTo('#logo', { scale: 1 }, { scale: 1.045, duration: .09, ease: 'power2.out', transformOrigin: '50% 50%' }, 1.02)
+  .to('#logo', { scale: 1, duration: .38, ease: 'elastic.out(1.2,.35)' }, 1.11)
+  .fromTo('#logo .key', { opacity: .55 }, { opacity: 0, duration: .25 }, 1.05)
+  .fromTo('.ireg', { scale: 0, rotation: -120 }, { scale: 1, rotation: 0, duration: .55, ease: 'back.out(3)', stagger: .07 }, 0.02)
+  .fromTo('#introTop', { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: .5, ease: 'back.out(2)' }, 0)
+  .fromTo('#introTitle .tb', { x: -420 }, { x: 0, duration: .75, ease: 'back.out(2.2)' }, .2)
+  .fromTo('#introTitle .tp', { x: 420, y: -16 }, { x: 5, y: 4, duration: .8, ease: 'back.out(2.2)' }, .28)
+  .fromTo(S, { pct: 0 }, { pct: 1, duration: 1.15, ease: 'power1.inOut' }, 0);
+
+// --- 1. sheets peel away; logo flies to its corner slot
+tl.fromTo(S, { pPaper: 0 }, { pPaper: 1, duration: .72, ease: 'power2.in' }, 1.42)
+  .fromTo(S, { pPink: 0 }, { pPink: 1, duration: .7, ease: 'power2.in' }, 1.82)
+  .fromTo(S, { pBlue: 0 }, { pBlue: 1, duration: .7, ease: 'power2.in' }, 2.14)
+  .set('#logo', { transformOrigin: '0% 0%' }, 1.5)
+  .to('#logo', { x: -60, y: -378, scale: 170 / 840, duration: .9, ease: 'back.inOut(1.3)' }, 1.5)
+  .fromTo('#lgA', { x: 0, y: 0 }, { x: -18, y: -10, duration: .3, ease: 'power2.out', immediateRender: false }, 1.5)
+  .to('#lgA', { x: 0, y: 0, duration: .8, ease: 'elastic.out(1.4,.3)' }, 2.3)
+  .fromTo('#lgB', { x: 0, y: 0 }, { x: 16, y: 12, duration: .3, ease: 'power2.out', immediateRender: false }, 1.5)
+  .to('#lgB', { x: 0, y: 0, duration: .8, ease: 'elastic.out(1.4,.3)' }, 2.36)
+  .fromTo('#lgBack', { opacity: 0 }, { opacity: 1, duration: .2 }, 1.75)
+  .to('#lgBack', { opacity: 0, duration: .3 }, 2.8);
+
+// poster furniture under the sheets
+tl.fromTo('#seawrap', { y: 300 }, { y: 0, duration: 1.3, ease: 'back.out(1.1)' }, 1.7)
+  .fromTo('#sun', { y: 360 }, { y: 0, duration: 3.2, ease: 'power2.out' }, 2.0)
+  .fromTo(['#reg1', '#reg2', '#reg3'], { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: .5, ease: 'back.out(3)', stagger: .1 }, 2.5)
+  .fromTo('#bars i', { scaleY: 0 }, { scaleY: 1, duration: .4, ease: 'back.out(3)', stagger: .05, transformOrigin: '50% 100%' }, 2.6)
+  .fromTo('#barsLab', { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: .4 }, 2.9);
+
+// --- 2. NAME: blue plate from the left, pink plate from the right, snap into register
+['.l1', '.l2', '.l3'].forEach((l, i) => {
+  const at = 2.5 + i * .16;
+  tl.fromTo(`#name ${l} .nb`, { x: -820, skewX: -18 }, { x: 0, skewX: 0, duration: .78, ease: 'back.out(1.9)' }, at)
+    .fromTo(`#name ${l} .np`, { x: 820, y: -10, skewX: 18 }, { x: 5, y: 4, skewX: 0, duration: .84, ease: 'back.out(1.9)' }, at + .07)
+    .to(`#name ${l} .nb .ch`, { keyframes: [{ y: -16, scaleY: 1.08, duration: .12, ease: 'power2.out' }, { y: 0, scaleY: 1, duration: .5, ease: 'elastic.out(1.3,.35)' }], stagger: .025 }, at + .62);
+});
+
+// --- 3. PORTRAIT printed pass by pass
+tl.fromTo('#disc', { scale: 0, rotation: -60 }, { scale: 1, rotation: 0, duration: .75, ease: 'back.out(2.2)', transformOrigin: '50% 50%' }, 2.95)
+  // pass 1: blue plate + paper knock-out, roller wipe
+  .set(S, { rollC: 'blue', rollTag: 'Passe 2 · azul' }, 3.3)
+  .fromTo(S, { blueY: 0 }, { blueY: 1.02, duration: .85, ease: 'power1.inOut' }, 3.35)
+  .to(S, { offBx: 0, offBy: 0, duration: .7, ease: 'elastic.out(1.2,.4)' }, 4.2)
+  // pass 2: pink halftone plate
+  .set(S, { rollC: 'pink', rollTag: 'Passe 3 · rosa' }, 4.25)
+  .fromTo(S, { pinkY: 0 }, { pinkY: 1.02, duration: .85, ease: 'power1.inOut' }, 4.3)
+  .to(S, { offPx: 3, offPy: 2, duration: .75, ease: 'elastic.out(1.3,.35)' }, 5.15);
+
+// --- 4. cycle riso filters (roller wipes), back to the plates
+const FSEQ = [[2, 'Retícula', 'yellow'], [3, 'ASCII', 'pink'], [4, '1-bit', 'blue'], [1, 'Duotone', 'pink'], [0, 'Riso', 'blue']];
+let fPrev = 0;
+FSEQ.forEach(([f, tag, c], i) => {
+  const at = 5.75 + i * .82;
+  tl.set(S, { fFrom: fPrev, fTo: f, rollC: c, rollTag: tag }, at)
+    .fromTo(S, { fProg: 0 }, { fProg: 1, duration: .62, ease: 'power1.inOut', immediateRender: false }, at)
+    .set(S, { fFrom: f, fProg: 0 }, at + .62);
+  fPrev = f;
+});
+
+// --- 5. kicker + stamps
+tl.fromTo('#kicker .w', { y: 60, opacity: 0, rotation: 6 }, { y: 0, opacity: 1, rotation: 0, duration: .55, ease: 'back.out(2.4)', stagger: .09 }, 5.2)
+  .fromTo(S, { hl: 0 }, { hl: 1, duration: .45, ease: 'power2.inOut' }, 5.55);
+function thunk(sel, at, rot, sx = 1.14, sy = .8) {
+  tl.fromTo(sel, { scale: 2.6, opacity: 0, rotation: rot + 28 }, { scale: 1, opacity: 1, rotation: rot, duration: .3, ease: 'power4.in' }, at)
+    .to(sel, { keyframes: [{ scaleX: sx, scaleY: sy, duration: .06, ease: 'power2.out' }, { scaleX: 1, scaleY: 1, duration: .55, ease: 'elastic.out(1.4,.3)' }] }, at + .3)
+    .fromTo(S, { shake: 1 }, { shake: 0, duration: .45, ease: 'power2.out', immediateRender: false }, at + .3);
+}
+thunk('#st-med', 5.75, -5);
+thunk('#st-uni', 6.1, 3);
+
+// --- 6. ticket slides up, details land
+tl.fromTo('#ticket', { y: 1050, rotation: 9 }, { y: 0, rotation: -1.6, duration: 1.0, ease: 'back.out(1.25)' }, 6.6)
+  .fromTo('#tkHead', { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: .5, ease: 'back.out(2)' }, 7.2)
+  .fromTo('#dB', { y: -150, rotation: -8, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: .65, ease: 'back.out(2.6)' }, 7.3)
+  .fromTo('#dP', { y: 150, x: 40, rotation: 8, opacity: 0 }, { y: 4, x: 7, rotation: 0, opacity: 1, duration: .7, ease: 'back.out(2.6)' }, 7.36)
+  .fromTo(['#tkDow', '#tkM1', '#tkM2'], { x: 80, opacity: 0 }, { x: 0, opacity: 1, duration: .5, ease: 'back.out(2.2)', stagger: .09 }, 7.45)
+  .fromTo(S, { ekg: 0 }, { ekg: 1, duration: .9, ease: 'power1.inOut' }, 7.75)
+  .fromTo(['#tkVenue', '#tkAddr'], { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: .55, ease: 'back.out(2)', stagger: .12 }, 7.95)
+  .fromTo(['#tkLab', '#tkTime'], { scale: .3, opacity: 0, rotation: -12 }, { scale: 1, opacity: 1, rotation: 0, duration: .6, ease: 'back.out(3)', stagger: .08, transformOrigin: '0% 50%' }, 7.55)
+  .fromTo('#tkBar', { scaleX: 0 }, { scaleX: 1, duration: .5, ease: 'power3.out', transformOrigin: '0% 50%' }, 8.0)
+  .fromTo('#tkBye .w', { y: 70, opacity: 0, scaleY: 1.4 }, { y: 0, opacity: 1, scaleY: 1, duration: .6, ease: 'back.out(2.6)', stagger: .1 }, 8.35);
+thunk('#st-turma', 8.95, -12, 1.12, .84);
+
+tl.set({}, {}, DURATION);
+
+/* ---------------- per-frame (closed-form) ---------------- */
+let PG = null, SEA = null;
+const rollEl = $('#roller'), rollTag = $('#rollTag'), rollCyl = $('.cyl', rollEl);
+const RC = { blue: '#0078BF', pink: '#FF48B0', yellow: '#FFE800' };
+const RCV = { blue: INK.blue, pink: INK.pink, yellow: INK.yellow };
+const world = $('#world');
+const pmeta = $('#pmeta'), pbarI = $('#pbarI');
+const shakeR = mulberry32(77);
+const SHAKE = Array.from({ length: 64 }, () => [shakeR() * 2 - 1, shakeR() * 2 - 1]);
+
+function seek(t) {
+  t = clamp(t, 0, DURATION);
+  tl.seek(t, false);
+
+  // intro meta
+  const pass = t < .86 ? 1 : (t < 1.02 ? 2 : 3);
+  pmeta.textContent = `passe ${pass}/3 · ${String(Math.round(S.pct * 100)).padStart(3, '0')}%`;
+  pbarI.style.transform = `scaleX(${S.pct.toFixed(4)})`;
+
+  // sheets
+  peel(SHEETS.paper, S.pPaper); peel(SHEETS.pink, S.pPink); peel(SHEETS.blue, S.pBlue);
+
+  // stamp thunk shake (seeded, decays)
+  const sk = S.shake, si = SHAKE[Math.floor(t * 30) % 64];
+  world.style.translate = sk > 0.001 ? `${(si[0] * 7 * sk).toFixed(2)}px ${(si[1] * 9 * sk).toFixed(2)}px` : '0px 0px';
+
+  // ambient: sun rays, rings, waves, ink shimmer
+  $('#sunRays').style.transform = `rotate(${(t * 9).toFixed(3)}deg)`;
+  $('#sunRing').style.transform = `rotate(${(-t * 14).toFixed(3)}deg)`;
+  $('#discRing').style.transform = `rotate(${(t * 18).toFixed(3)}deg)`;
+  $('#discIn').style.scale = (1 + Math.sin(t * 2.2) * .012).toFixed(4);
+  $('#sunIn').style.scale = (1 + Math.sin(t * 1.7 + 1) * .015).toFixed(4);
+  $('#turmaSpin').style.transform = `rotate(${(t * 10).toFixed(3)}deg)`;
+  $('#w1').style.translate = `${(-((t * 60) % 1080)).toFixed(2)}px 0`;
+  $('#w2').style.translate = `${(-1080 + ((t * 95) % 1080)).toFixed(2)}px 0`;
+  $('#w3').style.translate = `${(-((t * 40) % 1080)).toFixed(2)}px ${(Math.sin(t * 1.6) * 4).toFixed(2)}px`;
+  const shx = Math.sin(t * 1.9) * 1.6, shy = Math.cos(t * 1.4) * 1.2;
+  $$('#name .np').forEach((e, i) => e.style.translate = `${(shx * (1 + i * .2)).toFixed(2)}px ${(shy).toFixed(2)}px`);
+  $('#dP').style.translate = `${(-shx).toFixed(2)}px ${(shy * .8).toFixed(2)}px`;
+  if (t > 3) $('#lgA').style.translate = `${(Math.sin(t * 2.3) * 1.6).toFixed(2)}px ${(Math.cos(t * 1.7) * 1.2).toFixed(2)}px`;
+  else $('#lgA').style.translate = '0px 0px';
+  $('#hl').style.setProperty('--hl', S.hl.toFixed(4));
+
+  // EKG: drawn in ink, then a pulse travels along it
+  const ekgA = $('#ekgA'), ekgB = $('#ekgB'), ekgP = $('#ekgP');
+  ekgA.style.strokeDasharray = EKG_LEN; ekgB.style.strokeDasharray = EKG_LEN;
+  ekgA.style.strokeDashoffset = (EKG_LEN * (1 - S.ekg)).toFixed(2);
+  ekgB.style.strokeDashoffset = (EKG_LEN * (1 - S.ekg)).toFixed(2);
+  if (t > 8.7) {
+    const ph = ((t - 8.7) / 1.6) % 1, seg = 70;
+    ekgP.style.opacity = 1;
+    ekgP.style.strokeDasharray = `${seg} ${EKG_LEN + seg}`;
+    ekgP.style.strokeDashoffset = (seg - ph * (EKG_LEN + seg)).toFixed(2);
+  } else ekgP.style.opacity = 0;
+
+  // roller position: follows whatever reveal is in progress
+  let ry = -1;
+  const pp = y => 250 + clamp(y, 0, 1) * 960;
+  if (S.blueY > 0 && S.blueY < 1.02 && t < 4.3) ry = pp(S.blueY);
+  else if (S.pinkY > 0 && S.pinkY < 1.02 && t < 5.3) ry = pp(S.pinkY);
+  else if (S.fProg > 0 && S.fProg < 1) ry = pp(S.fProg * 1.12 - .06 + .012);
+  if (ry > 0 && ry < 1200) {
+    rollEl.style.opacity = 1; rollEl.style.top = ry.toFixed(1) + 'px';
+    rollEl.style.rotate = `${(Math.sin(t * 9) * 1.2).toFixed(2)}deg`;
+    rollCyl.style.setProperty('--rc', RC[S.rollC]); rollTag.textContent = S.rollTag;
+  } else rollEl.style.opacity = 0;
+
+  // WebGL
+  if (SEA) {
+    const { gl, u } = SEA; gl.uniform1f(u('uT'), t); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  if (PG) {
+    const { gl, u } = PG;
+    const wob = t > 5.9 ? 1 : 0;
+    gl.uniform1f(u('uT'), t);
+    gl.uniform1f(u('uBlueY'), S.blueY); gl.uniform1f(u('uPinkY'), S.pinkY);
+    gl.uniform2f(u('uOffB'), S.offBx + wob * Math.sin(t * 1.3) * .8, -(S.offBy + wob * Math.cos(t * 1.1) * .6));
+    gl.uniform2f(u('uOffP'), S.offPx + wob * Math.sin(t * 1.9 + 1) * 1.6, -(S.offPy + wob * Math.cos(t * 1.5) * 1.2));
+    gl.uniform1f(u('uFrom'), S.fFrom); gl.uniform1f(u('uTo'), S.fTo); gl.uniform1f(u('uProg'), S.fProg);
+    gl.uniform3fv(u('uRoll'), RCV[S.rollC]);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+}
+
+/* ---------------- loading ---------------- */
+const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => (i.decode ? i.decode().catch(() => {}) : Promise.resolve()).then(() => res(i)); i.onerror = () => rej(new Error('img ' + src)); i.src = src; });
+const ready = (async () => {
+  await document.fonts.ready;
+  await Promise.all([
+    '900 100px "Fraunces"', 'italic 900 100px "Fraunces"', '800 60px "Fraunces"', 'italic 800 100px "Fraunces"', 'italic 600 48px "Fraunces"',
+    '700 30px "Space Mono"', '400 30px "Space Mono"', '600 34px "Bricolage Grotesque"'
+  ].map(f => document.fonts.load(f, 'AaBb08 ÁáêÊçÇ✺')));
+  await document.fonts.ready;
+  const [img, cut] = await Promise.all([loadImg('../assets/portrait.jpg'), loadImg('../assets/portrait-cut.webp').catch(() => loadImg('../assets/portrait-cut.png'))]);
+  const atlas = makeAtlas(GLYPHS);
+  // sea
+  SEA = createGL($('#sea'), FS_SEA, false);
+  { const { gl, u } = SEA; texFrom(gl, 0, atlas, false);
+    gl.uniform1i(u('uAtlas'), 0); gl.uniform2f(u('uRes'), 1080, 260); gl.uniform1f(u('uCell'), 15); gl.uniform1f(u('uN'), GLYPHS.length);
+    gl.uniform3fv(u('uPaper'), [0.9, 0.97, 0.96]); gl.uniform3fv(u('uInkA'), INK.teal); gl.uniform3fv(u('uInkB'), INK.blue); }
+  // portrait
+  PG = createGL($('#portrait'), FS_PORTRAIT, true);
+  { const { gl, u } = PG;
+    texFrom(gl, 0, img, true); texFrom(gl, 1, cut, true); texFrom(gl, 2, atlas, false);
+    gl.uniform1i(u('uTex'), 0); gl.uniform1i(u('uMask'), 1); gl.uniform1i(u('uAtlas'), 2);
+    gl.uniform2f(u('uRes'), 640, 960); gl.uniform1f(u('uN'), GLYPHS.length);
+    gl.uniform3fv(u('uPaper'), INK.paper); gl.uniform3fv(u('uPink'), INK.pink); gl.uniform3fv(u('uBlue'), INK.blue); gl.uniform3fv(u('uYellow'), INK.yellow);
+    gl.disable(gl.BLEND); }
+  seek(0);
+})();
+
+window.STORY = { width: W, height: H, duration: DURATION, still: STILL, ready, seek };
+
+/* ---------------- live preview ---------------- */
+if (!RENDER) {
+  const stage = $('#stage');
+  const fit = () => { const s = Math.min(innerWidth / W, innerHeight / H); stage.style.transform = `scale(${s})`;
+    stage.style.left = ((innerWidth - W * s) / 2) + 'px'; stage.style.top = ((innerHeight - H * s) / 2) + 'px'; };
+  fit(); addEventListener('resize', fit);
+  ready.then(() => { const start = performance.now(); const loop = now => { seek(((now - start) / 1000) % DURATION); requestAnimationFrame(loop); }; requestAnimationFrame(loop); });
+}
+})();
+</script>
+</body>
+</html>
