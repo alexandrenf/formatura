@@ -28,7 +28,7 @@ canvas{ display:block; }
 #dim{ position:absolute; inset:0; pointer-events:none;
   background:
     linear-gradient(to bottom, rgba(3,20,13,.7) 0, rgba(3,20,13,.35) 200px, rgba(3,20,13,0) 300px),
-    linear-gradient(to bottom, rgba(3,20,13,0) 1330px, rgba(3,20,13,.78) 1380px, rgba(3,20,13,.78) 1560px, rgba(3,20,13,.35) 1640px, rgba(3,20,13,.6) 1920px),
+    linear-gradient(to bottom, rgba(3,20,13,0) 1330px, rgba(3,20,13,.78) 1380px, rgba(3,20,13,.78) 1560px, rgba(3,20,13,.45) 1640px, rgba(3,20,13,.75) 1920px),
     radial-gradient(75% 45% at 50% 22%, rgba(3,20,13,0) 40%, rgba(3,20,13,.4) 100%); }
 #fxb,#fxf{ position:absolute; left:0; top:0; width:1080px; height:1920px; pointer-events:none; }
 
@@ -156,7 +156,7 @@ canvas{ display:block; }
     </svg></div>
     <div class="ctr"><svg viewBox="0 0 399 229.25"><use href="#logoAB"/></svg></div>
   </div></div></div>
-  <div class="sx" id="s2026" style="left:772px;top:536px"><div class="sb"><span class="pill">2026.2</span></div></div>
+  <div class="sx" id="s2026" style="left:722px;top:532px"><div class="sb"><span class="pill">2026.2</span></div></div>
   <div class="sx" id="sBora" style="left:868px;top:612px"><div class="sb"><div class="burst"><svg viewBox="-62 -62 124 124"><path d="M0-58 14-34 42-46 36-17 58 0 36 17 42 46 14 34 0 58-14 34-42 46-36 17-58 0-36-17-42-46-14-34Z" fill="var(--lime)" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/><text x="0" y="8" text-anchor="middle" font-size="21" fill="var(--ink)">BORA!</text></svg></div></div></div>
 
   <!-- giant name -->
@@ -333,7 +333,7 @@ const Tunnel = (() => {
     gl.uniform1f(U.uTime, t); gl.uniform1f(U.uTravel, travel); gl.uniform1f(U.uTwist, t * .07 + .04 * Math.sin(t * 1.3));
     gl.uniform1f(U.uCell, 22);
     const hold = smooth(10.5, 12, t);
-    gl.uniform1f(U.uBoost, (1.18 - .25 * hold) * (1 + .22 * pulse(t)));
+    gl.uniform1f(U.uBoost, (1.12 - .22 * hold) * (1 + .22 * pulse(t)));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   return { init, draw };
